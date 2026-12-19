@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* =====================================================================
+   TRYB STRONY – zmień TYLKO poniższą wartość:
+     'PRELAUNCH' – prezentacja przedsięwzięcia przed rejestracją (domyślnie)
+     'BUSINESS'  – pełna oferta handlowa (dopiero po rejestracji działalności)
+   ===================================================================== */
+var SITE_MODE='PRELAUNCH';
+/* Adres katalogu symulacji LAB względem tej strony.
+   Model wdrożenia FINAL: strona w /oferta/, symulacje we wspólnym katalogu repozytorium /lab/ → '../lab/'.
+   Linki do symulacji dostają ?z=oferta&k=<karta>; lab/powrot.js kieruje wtedy powrót do ../oferta/index.html#lab-<karta>. */
+var LAB_URL='../lab/';
+/* Dane przedsiębiorcy – wpisz dopiero po rejestracji (używane tylko w trybie BUSINESS).
+   Puste pole = niewyświetlane nigdzie (strona, stopka, dane dla Google). */
+var FIRMA={nazwa:'',nip:'',regon:'',adres:'',miasto:''};
+/* Etapy projektów LAB ustawia się osobno dla każdego projektu w tablicy LP w skrypcie
+   (pola status, statusDate, mod, ev). Dawny przełącznik LAB_ETAPY_POTWIERDZONE nie jest już używany. */
+if(SITE_MODE!=='BUSINESS')SITE_MODE='PRELAUNCH';
+document.documentElement.setAttribute('data-mode',SITE_MODE);
+</script>
+<title>EKOTRONIK SYSTEM – diagnostyka, elektronika samochodowa i autorskie rozwiązania pomiarowe | Rumia, Kosakowo</title>
+<meta name="description" content="EKOTRONIK SYSTEM – diagnostyka, elektronika samochodowa i autorskie rozwiązania pomiarowe. Przygotowanie do uruchomienia niezależnej działalności mobilnej i stanowiska technicznego w rejonie Rumi i Kosakowa. Przedsięwzięcie w przygotowaniu; usługi planowane po rejestracji działalności.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=Montserrat:wght@800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json" data-ld="pre">
+{"@context": "https://schema.org", "@type": "Project", "name": "EKOTRONIK SYSTEM", "logo": "img/logo.webp", "description": "EKOTRONIK SYSTEM – diagnostyka, elektronika samochodowa i autorskie rozwiązania pomiarowe. Przygotowanie do uruchomienia niezależnej działalności mobilnej i stanowiska technicznego w rejonie Rumi i Kosakowa. Etap przygotowań; działalność usługowa jest planowana.", "telephone": "+48504949149", "email": "ekotronik2@wp.pl", "areaServed": ["Rumia", "Kosakowo", "Reda", "Wejherowo", "Gdynia", "Sopot", "Gdańsk", "Puck"], "knowsAbout": ["diagnostyka samochodowa", "elektronika pojazdowa", "programowanie sterowników", "magistrala CAN", "urządzenia pomiarowe"]}
+</script>
+<script type="application/ld+json" data-ld="pre">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Na jakim etapie jest EKOTRONIK SYSTEM?", "acceptedAnswer": {"@type": "Answer", "text": "Przedsięwzięcie jest przygotowywane do uruchomienia jako jednoosobowa działalność gospodarcza. Trwa planowanie inwestycji, przygotowanie zaplecza oraz rozwój projektów LAB. Usługi zostaną uruchomione po rejestracji działalności."}}, {"@type": "Question", "name": "Gdzie będzie prowadzona działalność?", "acceptedAnswer": {"@type": "Answer", "text": "Planowany obszar działalności: Rumia, Kosakowo i Trójmiasto, a w ramach obsługi mobilnej także Reda, Wejherowo, Puck i okolice. Lokalizacja zaplecza technicznego jest w trakcie ustalania."}}, {"@type": "Question", "name": "Czy projekty LAB są gotowymi urządzeniami?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. Projekty LAB są na różnych etapach rozwoju. Wszystkie mają projekt techniczny i działającą symulację, a część także rozwijane oprogramowanie (aplikacja asystenta, firmware testera PWM). Udokumentowane próby na pojazdach są kolejnym etapem. Żaden projekt nie jest przedstawiany jako gotowy do wdrożenia. Grafiki na stronie to wizualizacje interfejsów, a linki prowadzą do symulacji w przeglądarce. Etap każdego projektu jest opisany na jego karcie wraz z odwołaniem do źródła, a wyniki symulacji są oddzielone od prób na sprzęcie."}}, {"@type": "Question", "name": "Jakie jest podejście do układów DPF, EGR i AdBlue?", "acceptedAnswer": {"@type": "Answer", "text": "Planowany zakres obejmuje diagnostykę, naprawę i przywracanie zgodnej z przepisami sprawności tych układów. Usuwanie ani wyłączanie wymaganych układów kontroli emisji w pojazdach drogowych nie jest częścią oferty."}}, {"@type": "Question", "name": "Kto będzie mógł zlecić prace przy immobilizerze lub zabezpieczeniach?", "acceptedAnswer": {"@type": "Answer", "text": "Prace przy systemach zabezpieczeń będą wykonywane wyłącznie dla właściciela lub upoważnionego użytkownika pojazdu, po weryfikacji uprawnienia do pojazdu. Możliwość naprawy zależy od wyniku diagnozy."}}, {"@type": "Question", "name": "W jakich sprawach można się kontaktować już teraz?", "acceptedAnswer": {"@type": "Answer", "text": "W sprawie informacji o przedsięwzięciu, finansowania, współpracy technicznej oraz udostępnienia niewielkiego stanowiska warsztatowego. Zamówienia usług będą przyjmowane dopiero po rejestracji działalności."}}]}
+</script>
+<style>
+:root{color-scheme:dark;--bg:#0a0e15;--bg2:#0f1520;--card:#121a27;--ink:#e9eef5;--mut:#a3aec0;--line:rgba(255,255,255,.1);--acc:#ff8a1d;--acc2:#ffa94d;--cy:#2fd6e8;--gr:#5fd35a;--r:18px;--max:1200px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Exo 2",Inter,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
+h3{font-size:20px}
+p{margin:0 0 12px}
+a{color:inherit}
+img{max-width:100%;display:block}
+.w{max-width:var(--max);margin:0 auto;padding:0 20px}
+.lead{color:var(--mut);max-width:66ch;font-size:17px}
+section{padding:76px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;font:600 16px Inter,sans-serif}
+.btn svg{width:20px;height:20px}
+.pri{background:var(--acc);color:#1a0d00}
+.pri:hover{background:var(--acc2)}
+.sec{border-color:rgba(255,255,255,.22);color:var(--ink);background:rgba(255,255,255,.04)}
+.sec:hover{border-color:var(--cy)}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+
+/* nagłówek */
+header{position:sticky;top:0;z-index:20;background:rgba(10,14,21,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.logo b{font:800 19px "Exo 2",sans-serif;letter-spacing:.5px}
+.logo small{display:block;color:var(--mut);font-size:12px;font-weight:500}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--mut);font-weight:500;font-size:15px}
+nav a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.bar .btn{min-height:44px;padding:0 16px}
+@media(max-width:980px){nav{display:none}.bar .btn{margin-left:auto}}
+@media(max-width:420px){.bar .btn span{display:none}}
+
+/* hero */
+.hero{position:relative;padding:0;overflow:hidden;border-bottom:1px solid var(--line);background:#070a10 url(img/tlo.webp) center/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,10,16,.97) 0%,rgba(7,10,16,.88) 45%,rgba(7,10,16,.35) 100%)}
+.hgrid{position:relative;display:grid;gap:40px;padding-block:40px 64px}
+.htx{text-align:center;max-width:860px;margin:0 auto}
+.htx .lead{margin-inline:auto}
+.htx .cta,.htx .pts{justify-content:center}
+.kn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px) minmax(0,1fr);gap:28px;align-items:center}
+.kn nav{display:grid;gap:12px;margin:0}
+.kn a{display:flex;align-items:center;gap:12px;min-height:58px;padding:10px 16px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;line-height:1.25;background:linear-gradient(180deg,rgba(22,30,44,.92),rgba(12,17,26,.92));border:1px solid rgba(255,255,255,.12);box-shadow:0 8px 22px rgba(0,0,0,.35);transition:border-color .2s,transform .2s,box-shadow .2s}
+.kn a:hover,.kn a:focus-visible{border-color:var(--acc);box-shadow:0 8px 26px rgba(255,138,29,.18);transform:translateX(var(--dx,4px))}
+.kn .l a{--dx:-4px;flex-direction:row-reverse;text-align:right}
+.kn a img,.kn a svg{width:38px;height:28px;object-fit:contain;flex:none;color:var(--acc)}
+.kn a span{flex:1}
+.kn a::after{content:"›";color:var(--acc);font-size:22px;line-height:1}
+.kn .l a::after{content:"‹"}
+.s .back{margin-top:auto;padding-top:10px;display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#4de3f5;font-weight:600;font-size:15px;text-decoration:none;align-self:flex-start}
+.s .back svg{width:18px;height:18px}
+.s .back:hover{color:var(--acc)}
+.s.fl{border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,138,29,.35)}
+.kn.arc{display:block;position:relative;height:var(--h)}
+.kn.arc nav{display:block}
+.kn.arc .kula{position:absolute;left:50%;top:50%;width:var(--d);transform:translate(-50%,-50%);margin:0}
+.kn.arc a{position:absolute;isolation:isolate;background:none;border:0;box-shadow:none;border-radius:0;min-height:0;padding:0 16px;transform:none}
+.kn.arc a::after{display:none}
+.kn.arc a .bg{position:absolute;inset:0;z-index:-1;overflow:visible;width:100%;height:100%}
+.kn.arc a .bg path{fill:url(#gBtn);stroke:rgba(255,255,255,.16);stroke-width:1.2;transition:stroke .2s,filter .2s}
+.kn.arc a:hover .bg path,.kn.arc a:focus-visible .bg path{stroke:var(--acc);stroke-width:1.8;filter:drop-shadow(0 0 10px rgba(255,138,29,.35))}
+.kn.arc a:focus-visible{outline:none}
+/* EKOTRONIK SYSTEM LAB */
+.lab{display:grid;justify-items:center;gap:18px}
+.labb{display:inline-flex;align-items:center;gap:14px;padding:10px 16px 10px 12px;min-height:64px;border-radius:16px;cursor:pointer;color:#eaf6ff;background:#030a14;border:1px solid rgba(47,224,200,.45);box-shadow:0 0 0 4px rgba(61,214,255,.06),0 12px 30px rgba(0,0,0,.5),inset 0 0 26px rgba(47,224,200,.08);font:inherit;transition:box-shadow .2s,border-color .2s}
+.labb:hover,.labb[aria-expanded=true]{border-color:#3dd6ff;box-shadow:0 0 0 4px rgba(61,214,255,.12),0 0 28px rgba(47,224,200,.3),inset 0 0 26px rgba(47,224,200,.14)}
+.labb img{width:46px;height:46px}
+.labb .t{font:800 24px/1 "Exo 2",sans-serif;letter-spacing:.5px;background:linear-gradient(90deg,#8dff5a,#2fe0c8 60%,#3dd6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.labb .lb{font:800 24px/1 "Exo 2",sans-serif;letter-spacing:1px;color:#ffc94d;text-shadow:0 0 14px rgba(255,138,29,.45)}
+.labb .ch{width:22px;height:22px;color:#9fd8ee;transition:transform .25s}
+.labb[aria-expanded=true] .ch{transform:rotate(180deg)}
+.labp{width:100%;display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.labp.open{grid-template-rows:1fr}
+.labp>div{overflow:hidden}
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;padding:6px 2px 4px}
+.lc{display:flex;flex-direction:column;background:rgba(7,18,33,.85);border:1px solid rgba(255,255,255,.10);border-radius:16px;overflow:hidden;transition:border-color .2s,transform .2s}
+.lc:hover{border-color:rgba(42,167,255,.75);transform:translateY(-2px)}
+.lc img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:1px solid rgba(255,255,255,.08)}
+.lc div{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.lc h3{font-size:17px}
+.lc p{color:var(--mut);font-size:14px;margin:0}
+.lc a{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;background:var(--acc);color:#1a0f00;font-weight:700;text-decoration:none}
+.lc a:hover{filter:brightness(1.08)}
+.lall{display:block;text-align:center;margin:14px 0 4px;color:#4de3f5;font-weight:600}
+@media(prefers-reduced-motion:reduce){.labp{transition:none}}
+.loc{display:inline-flex;align-items:center;gap:8px;color:var(--cy);font-weight:600;font-size:15px;margin-bottom:18px}
+.loc svg{width:18px;height:18px}
+.hero h1{font-size:clamp(34px,5.2vw,56px);margin-bottom:18px}
+.hero h1 span{color:var(--acc)}
+.hero .lead{font-size:18px;margin-bottom:28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:30px}
+.pts{display:flex;flex-wrap:wrap;gap:10px 22px;padding:0;margin:0;list-style:none;color:var(--mut);font-size:15px}
+.pts li{display:flex;align-items:center;gap:8px}
+.pts svg{width:18px;height:18px;color:var(--gr);flex:none}
+.kula{position:relative;width:min(100%,440px);aspect-ratio:1;margin:0 auto}
+.kula::before{content:"";position:absolute;inset:-12%;border-radius:50%;background:radial-gradient(circle,rgba(47,214,232,.22),rgba(95,211,90,.08) 45%,transparent 68%);animation:glow 5s ease-in-out infinite}
+.kula .pl,.kula canvas,.kula .rim{position:absolute;inset:0;width:100%;height:100%}
+.kula .pl{background:url(img/kula_plakat.webp) center/96.7% no-repeat}
+.kula canvas{width:96.7%;height:96.7%;inset:1.65%;opacity:0;transition:opacity .4s}
+.kula canvas.on{opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glow{50%{opacity:.6;transform:scale(.96)}}
+@media(max-width:860px){.hgrid{gap:32px;padding-block:32px}.kn{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.kn .kula{grid-column:1/-1;grid-row:1;width:min(78%,340px)}.kn .l a{flex-direction:row;text-align:left}.kn .l a::after{content:"›"}.kn a{font-size:14px;padding:8px 10px;gap:8px;min-height:54px}.kn a::after,.kn .l a::after{display:none}.kn a img,.kn a svg{width:28px;height:22px}.kn{align-items:start}}
+
+/* licznik */
+.dash{position:relative;padding:34px 0 0}
+.cl{position:relative;max-width:1060px;margin:0 auto}
+.cl svg.cs{display:block;width:100%;height:auto;overflow:visible}
+.cl .lit{opacity:.16;transition:opacity .6s}
+.cl.on .lit{opacity:1}
+.cl .bl{opacity:0;transition:opacity .8s}
+.cl.on .bl{opacity:1}
+.cw{position:relative}
+.tl{position:absolute;inset:0;pointer-events:none}
+.tp{position:absolute;transform:translate(-50%,-50%);width:4.6%;transition:opacity .2s,filter .2s}
+.tp.sm{width:4.4%}
+.cl:not(.on) .tp{opacity:.08;filter:grayscale(1) brightness(.6)}
+.cl:not(.on) .tp *{animation:none!important}
+/* kontrolki – jak na stronie ekotronik.github.io/ecu-immo-elv */
+.dash-ico{display:block;width:100%;height:auto;opacity:.95;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45)) drop-shadow(0 0 10px rgba(255,138,29,.3))}
+.dash-ico.blink{animation:blink 2.6s steps(1,end) infinite}
+@keyframes blink{0%,70%,100%{opacity:.95}72%,74%,76%{opacity:.18}78%{opacity:.95}}
+.cl.ign .dash-ico:not(.blink-immo){opacity:1!important;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45)) drop-shadow(0 0 18px rgba(255,138,29,.55))!important;animation-play-state:paused!important}
+.dash-ico.blink-immo{animation:blinkImmo .5s steps(1,end) infinite}
+@keyframes blinkImmo{0%,50%{opacity:1}51%,100%{opacity:.15}}
+.eps-stack{position:relative;aspect-ratio:1}
+.eps-stack img{position:absolute;inset:0;width:100%;height:auto;margin:auto;filter:drop-shadow(0 0 10px rgba(255,80,30,.35))}
+.eps-stack .eps-yellow{opacity:0}
+.eps-stack.ry.shift .eps-yellow{animation:epsShiftRY 2.4s ease-in-out infinite}
+.eps-stack.ry.shift .eps-red{animation:epsShiftRYInv 2.4s ease-in-out infinite}
+@keyframes epsShiftRY{0%,45%{opacity:0}55%,100%{opacity:1}}
+@keyframes epsShiftRYInv{0%,45%{opacity:1}55%,100%{opacity:0}}
+.cl #cool{transition:width 25s linear}
+.cbar{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:-6px;position:relative;z-index:2}
+.ssb{width:96px;height:96px;border-radius:50%;border:0;cursor:pointer;display:grid;place-content:center;gap:1px;color:#cfd6df;font:700 11px Inter,sans-serif;letter-spacing:1.5px;background:radial-gradient(circle at 50% 35%,#3a4350,#11161d 70%);box-shadow:0 0 0 5px #20262f,0 0 0 7px #48525f,0 0 0 9px #11151b,0 10px 30px rgba(0,0,0,.6),inset 0 2px 3px rgba(255,255,255,.18)}
+.ssb b{font:800 19px "Exo 2",sans-serif;letter-spacing:1px;color:#fff}
+.ssb i{display:block;width:34px;height:3px;margin:3px auto 2px;border-radius:2px;background:#4b5360;transition:background .3s,box-shadow .3s}
+.ssb.go i{background:var(--acc);box-shadow:0 0 10px var(--acc)}
+.ssb:active{transform:scale(.97)}
+.cbar small{color:var(--mut);font-size:14px;max-width:180px;line-height:1.35}
+.logo img.wmh{height:38px;width:auto;display:block;object-fit:contain;border-radius:0}
+.wmt{display:block;width:min(560px,82%);height:auto;margin:0 auto 18px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+
+
+/* pasek zaufania */
+.trust{padding:0;background:var(--bg2);border-bottom:1px solid var(--line)}
+.tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tg div{padding:22px 18px;border-right:1px solid var(--line)}
+.tg div:last-child{border-right:0}
+.tg b{display:block;font:700 18px "Exo 2",sans-serif;color:var(--ink)}
+.tg span{color:var(--mut);font-size:14px}
+@media(max-width:860px){.tg{grid-template-columns:repeat(2,minmax(0,1fr))}.tg div:nth-child(2){border-right:0}.tg div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* usługi */
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:34px}
+.s{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s,transform .2s}
+.s:hover{border-color:rgba(255,138,29,.5);transform:translateY(-2px)}
+.ic{width:76px;height:60px;border-radius:14px;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,rgba(255,138,29,.16),rgba(255,138,29,.03) 70%);border:1px solid rgba(255,138,29,.18);color:var(--acc)}
+.ic img,.ic svg{width:50px;height:38px;object-fit:contain;filter:drop-shadow(0 0 0 rgba(255,138,29,0));animation:puls 3.5s ease-in-out infinite}
+.ic img.bl{animation:puls 3.5s ease-in-out infinite,blk2 1s steps(1,end) infinite}
+.s:hover .ic img,.s:hover .ic svg{animation-duration:1.2s}
+@keyframes puls{50%{transform:scale(1.07);filter:drop-shadow(0 0 12px rgba(255,138,29,.55))}}
+@keyframes blk2{50%{opacity:.25}}
+.tg div{display:flex;gap:14px;align-items:center}
+.tg img{height:30px;width:auto;flex:none}
+.s p{color:var(--mut);font-size:15px;margin:0}
+.s ul{margin:0;padding:0;list-style:none;font-size:14px;display:grid;gap:6px}
+.s li{padding-left:18px;position:relative}
+.s li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:2px;background:var(--cy)}
+.s .more{margin-top:auto;padding-top:6px;color:var(--acc);font-weight:600;font-size:15px;text-decoration:none}
+.s.hl{background:linear-gradient(160deg,#1c1710,#121a27 60%);border-color:rgba(255,138,29,.35)}
+.note{margin-top:22px;padding:16px 18px;border-radius:14px;border:1px solid rgba(47,214,232,.3);background:rgba(47,214,232,.06);color:var(--mut);font-size:15px;display:flex;gap:12px}
+.note svg{width:22px;height:22px;color:var(--cy);flex:none;margin-top:2px}
+.note b{color:var(--ink)}
+
+/* mobilnie / dla firm */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.panel{border-radius:22px;padding:34px;border:1px solid var(--line);background:var(--bg2)}
+.panel.o{background:linear-gradient(140deg,#2a1704,#141821 70%);border-color:rgba(255,138,29,.35)}
+.panel h2{font-size:clamp(26px,3.2vw,34px)}
+.panel ul{padding:0;margin:18px 0 24px;list-style:none;display:grid;gap:10px}
+.panel li{display:flex;gap:10px}
+.panel li svg{width:20px;height:20px;color:var(--acc);flex:none;margin-top:3px}
+.area{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 24px}
+.area span{padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:14px;background:rgba(255,255,255,.03)}
+@media(max-width:860px){.two{grid-template-columns:1fr}.panel{padding:26px}}
+
+/* kroki */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px;counter-reset:k}
+.st{position:relative;padding:22px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.st::before{counter-increment:k;content:counter(k);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--acc);color:#1a0d00;font:800 18px "Exo 2",sans-serif;margin-bottom:14px}
+.st p{color:var(--mut);font-size:15px;margin:8px 0 0}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* realizacje, obszar */
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:28px}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.rc img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.rc div{padding:14px 16px}.rc p{color:var(--mut);font-size:15px;margin:6px 0 0}
+.ob{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.towns{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.towns li{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.towns b{display:block;font:700 18px "Exo 2",sans-serif}.towns span{color:var(--mut);font-size:14px}
+@media(max-width:860px){.ob{grid-template-columns:1fr}}
+/* faq */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:30px}
+details{border:1px solid var(--line);border-radius:14px;background:var(--card)}
+summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:600;display:flex;gap:12px;align-items:center;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;color:var(--acc);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{padding:0 18px 16px;color:var(--mut);margin:0}
+@media(max-width:860px){.faq{grid-template-columns:1fr}}
+
+/* kontakt */
+.kon{background:var(--bg2);border-top:1px solid var(--line)}
+.kgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.kc{display:grid;gap:12px;margin-top:24px}
+.kc a{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-decoration:none}
+.kc a:hover{border-color:var(--acc)}
+.kc svg{width:26px;height:26px;color:var(--acc);flex:none}
+.kc b{display:block;font:700 20px "Exo 2",sans-serif}
+.kc small{color:var(--mut)}
+form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+form h3{grid-column:1/-1}
+label{display:grid;gap:6px;font-size:14px;color:var(--mut);font-weight:500}
+.full{grid-column:1/-1}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:#0b111b;border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:12px;min-height:46px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--cy);border-color:transparent}
+.fa{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#msg{grid-column:1/-1;color:var(--gr);font-size:15px;margin:0}
+@media(max-width:600px){.labb .t,.labb .lb{font-size:18px}.labb{gap:10px}.labb img{width:38px;height:38px}.ssb{width:76px;height:76px;font-size:9px}.ssb b{font-size:15px}.cbar{margin-top:4px}}
+@media(max-width:860px){.kgrid{grid-template-columns:1fr}}
+@media(max-width:520px){form{grid-template-columns:1fr;padding:20px}}
+
+footer{padding:30px 0 90px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+.fg{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a{color:var(--ink)}
+
+/* przycisk mobilny */
+.call{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none}
+.call{gap:8px}.call .btn{flex:1;padding:0 8px;font-size:14px;gap:6px;box-shadow:0 10px 30px rgba(0,0,0,.5)}.call .sec{background:#141b27}
+@media(max-width:700px){.call{display:flex}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.s{transition:none}.s:hover{transform:none}*,::before{animation:none!important}.cl #cool{transition:none}}
+
+/* ===== PRELAUNCH / BUSINESS ===== */
+html[data-mode="BUSINESS"] .pre{display:none!important}
+.stage{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,138,29,.45);background:rgba(255,138,29,.08);color:var(--acc2);font-weight:600;font-size:14px;margin-bottom:14px}
+.stage i{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.htx h1.ph{font-size:clamp(26px,3.6vw,40px)}
+.s .tag{align-self:flex-start;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;color:#4de3f5;border:1px solid rgba(77,227,245,.35);background:rgba(77,227,245,.06)}
+.kmp{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px 18px;padding:0;margin:20px 0 0;list-style:none;font-size:15px}
+.kmp li{display:flex;gap:10px;color:var(--ink)}.kmp svg{width:20px;height:20px;color:var(--gr);flex:none;margin-top:3px}
+.ar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.ar article{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px}
+.ar .an{font:800 13px "Exo 2",sans-serif;letter-spacing:2px;color:var(--mut)}
+.ar h3{font-size:21px;color:var(--ink)}.ar h3 b{color:var(--acc)}
+.ar p{color:var(--mut);font-size:15px;margin:0}
+.ar svg{width:34px;height:30px;color:var(--acc)}
+.ar .go{margin-top:auto;color:#4de3f5;font-weight:600;font-size:15px;background:none;border:0;padding:6px 0 0;cursor:pointer;text-align:left;text-decoration:none;font-family:inherit}
+@media(max-width:1000px){.ar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ar{grid-template-columns:1fr}}
+.inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:30px;counter-reset:v}
+.inv article{position:relative;padding:22px 22px 22px 22px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.inv article::before{counter-increment:v;content:counter(v);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--acc);color:#1a0d00;font:800 18px "Exo 2",sans-serif;margin-bottom:14px}
+.inv p{color:var(--mut);font-size:15px;margin:8px 0 0}
+.inv .ef{display:block;margin-top:10px;font-size:14px;color:#4de3f5}
+.disc{margin-top:18px;color:var(--mut);font-size:14px}
+.coop{margin-top:34px}
+.coop p.q{font-size:17px;color:var(--ink);max-width:80ch}
+.lnote{color:var(--mut);font-size:14px;margin:4px 2px 14px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,201,77,.3);background:rgba(255,201,77,.05)}
+.lnote b{color:#ffc94d}
+.lc figure{margin:0;position:relative}
+.lc figcaption{position:absolute;left:8px;bottom:8px;padding:3px 9px;border-radius:8px;background:rgba(3,10,20,.85);color:#cfe3ee;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.15)}
+.lc .stt{align-self:flex-start;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;color:#ffc94d;border:1px solid rgba(255,201,77,.4);background:rgba(255,201,77,.07)}
+.lc details{font-size:14px;color:var(--mut);border-top:1px solid rgba(255,255,255,.08);padding-top:8px}
+.lc summary{cursor:pointer;color:#4de3f5;font-weight:600;min-height:32px;display:flex;align-items:center}
+.lc dl{margin:6px 0 0;display:grid;gap:7px}.lc dt{color:var(--ink);font-weight:600;font-size:13px}.lc dd{margin:0}
+.lc .res{color:var(--ink);font-size:13.5px}.lc .res b{color:#ffc94d}.lc dd ul{margin:4px 0 0;padding-left:18px;display:grid;gap:4px}.lc.fl{border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,138,29,.35)}
+.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:30px}
+.ach article{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px}
+.ach h3{font-size:19px}.ach p,.ach li{color:var(--mut);font-size:15px;margin:0}.ach ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.ach .lk{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:auto;padding-top:6px}.ach .lk button,.ach .lk a{background:none;border:0;padding:4px 0;color:#4de3f5;font:600 14px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.ach .src{font-size:12.5px;color:#7f8ba0}
+.path{margin-top:30px;overflow-x:auto}.path table{width:100%;border-collapse:collapse;min-width:760px;font-size:14px}.path th,.path td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}.path th{background:rgba(255,255,255,.04);color:var(--ink);font-weight:600}.path td{color:var(--mut)}.path td:first-child{color:var(--ink);font-weight:600}
+.abc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}.abc article{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}.abc .l{font:800 28px "Exo 2",sans-serif;color:var(--acc)}.abc p,.abc li{color:var(--mut);font-size:15px}.abc ul{padding-left:18px;margin:8px 0 0;display:grid;gap:5px}
+@media(max-width:900px){.abc{grid-template-columns:1fr}}
+.fnote{grid-column:1/-1;margin:0;color:var(--mut);font-size:13px}
+.abc.ab2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}.ar.ar3{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gMet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#eef2f6"/><stop offset=".52" stop-color="#a7b0bb"/><stop offset=".62" stop-color="#c9d0d8"/><stop offset="1" stop-color="#f4f7fa"/></linearGradient>
+    <linearGradient id="gLeafR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8dff5a"/><stop offset="1" stop-color="#169a3a"/></linearGradient>
+    <linearGradient id="gLeaf" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1fae3c"/><stop offset=".6" stop-color="#5fe04a"/><stop offset="1" stop-color="#b6ff7a"/></linearGradient>
+    <linearGradient id="gBtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18212f"/><stop offset="1" stop-color="#0c111a"/></linearGradient>
+    <linearGradient id="gLine" x1="0" x2="1"><stop offset="0" stop-color="#2fd6e8" stop-opacity="0"/><stop offset="1" stop-color="#2fd6e8"/></linearGradient>
+    <filter id="fSh" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#000" flood-opacity=".7"/></filter>
+  </defs>
+  <symbol id="wm" viewBox="0 0 700 170">
+    <g filter="url(#fSh)" font-family="Montserrat,'Exo 2',sans-serif" font-weight="800" font-size="104" fill="url(#gMet)">
+      <text x="40" y="108" textLength="150" lengthAdjust="spacingAndGlyphs">EK</text>
+      <text x="300" y="108" textLength="370" lengthAdjust="spacingAndGlyphs">TRONIK</text>
+    </g>
+    <g transform="translate(245 70)">
+      <circle r="41" fill="none" stroke="url(#gLeafR)" stroke-width="9"/>
+      <path d="M-24 26C-30 -4 -6 -30 30 -32C30 4 8 28 -24 26Z" fill="url(#gLeaf)"/>
+      <path d="M-20 22C-6 6 8 -10 24 -26" stroke="#0d5a24" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+    <text x="350" y="158" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="27" letter-spacing="15" fill="#43dcf0">SYSTEM</text>
+    <rect x="70" y="148" width="150" height="2.5" fill="url(#gLine)"/>
+    <rect x="480" y="148" width="150" height="2.5" fill="url(#gLine)" transform="rotate(180 555 149.25)"/>
+  </symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-4.6A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-1.9-.9-.8.8a4 4 0 0 1-2-2l.8-.8-.9-1.9z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6M14 4l-4 16"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/></symbol>
+  <symbol id="i-van" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h13v11H1zM14 10h4l4 4v3h-8z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+  <symbol id="k-clone" viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="16" height="20" rx="2"/><rect x="29" y="8" width="16" height="20" rx="2"/><path d="M7 4v4M11 4v4M15 4v4M33 4v4M37 4v4M41 4v4M7 28v4M11 28v4M15 28v4M33 28v4M37 28v4M41 28v4M21 18h6M24 15l3 3-3 3"/></symbol>
+  <symbol id="k-inj" viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h14v8H4zM18 12h10l4 2-4 2H18M32 14h4M37 9l7-3M37 14h8M37 19l7 3"/><path d="M8 18v8h6v-8M11 26v6"/></symbol>
+  <symbol id="k-gauge" viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 30a18 18 0 1 1 36 0"/><path d="M24 30l9-12"/><circle cx="24" cy="30" r="2.5" fill="currentColor"/><path d="M12 14l2 2M24 9v3M36 14l-2 2M8 24h3M37 24h3"/></symbol>
+  <symbol id="k-dpf" viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h6M39 18h6"/><rect x="9" y="7" width="30" height="22" rx="5"/><g fill="currentColor" stroke="none"><circle cx="16" cy="14" r="1.8"/><circle cx="24" cy="14" r="1.8"/><circle cx="32" cy="14" r="1.8"/><circle cx="20" cy="22" r="1.8"/><circle cx="28" cy="22" r="1.8"/><circle cx="16" cy="22" r="1.8"/><circle cx="32" cy="22" r="1.8"/></g></symbol>
+  <symbol id="k-van" viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h26v17H3zM29 14h8l7 7v5H29z"/><circle cx="11" cy="28" r="3.5"/><circle cx="36" cy="28" r="3.5"/><path d="M12 13l5 5m-6 1 2-2m4-4 2-2"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
+</svg>
+
+<header>
+  <div class="w bar">
+    <a class="logo" href="#top"><img src="img/logo.webp" alt="Logo Ekotronik System" width="44" height="44"><img class="wmh" src="img/wordmark.webp" alt="EKOTRONIK SYSTEM" width="576" height="130"></a>
+    <nav class="pre" aria-label="Menu">
+      <a href="#projekt">O projekcie</a>
+      <a href="#uslugi">Usługi</a>
+      <a href="#osiagniecia">Osiągnięcia</a>
+      <a href="#rozwoj">Finansowanie</a>
+      <a href="#labb">LAB</a>
+      <a href="#obszar">Obszar</a>
+      <a href="#faq">FAQ</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <template class="biz"><nav aria-label="Menu">
+      <a href="#uslugi">Usługi</a>
+      <a href="#mobilnie">Dojazd</a>
+      <a href="#obszar">Obszar</a>
+      <a href="#firmy">Dla warsztatów</a>
+      <a href="#jak">Jak działam</a>
+      <a href="#faq">FAQ</a>
+      <a href="#kontakt">Kontakt</a>
+      <a href="#labb">LAB</a>
+    </nav></template>
+    <a class="btn pri" href="tel:+48504949149"><svg><use href="#i-tel"/></svg><span>504 949 149</span></a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="w dash">
+    <img class="wmt" src="img/wordmark.webp" alt="EKOTRONIK SYSTEM" width="576" height="130">
+    <div class="cl" id="cl">
+      <div class="cw">
+      <svg class="cs" viewBox="0 0 1000 400" role="img" aria-label="Licznik samochodowy z kontrolkami i logo EKOTRONIK SYSTEM">
+        <defs>
+          <linearGradient id="hous" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262d37"/><stop offset=".08" stop-color="#11161d"/><stop offset="1" stop-color="#07090d"/></linearGradient>
+          <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9dfe6"/><stop offset=".3" stop-color="#6b7480"/><stop offset=".55" stop-color="#f2f5f8"/><stop offset=".8" stop-color="#4b535e"/><stop offset="1" stop-color="#aab3bd"/></linearGradient>
+          <radialGradient id="face" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#16202c"/><stop offset=".75" stop-color="#0a0f16"/><stop offset="1" stop-color="#04060a"/></radialGradient>
+          <radialGradient id="bglow" cx=".5" cy=".5" r=".5"><stop offset=".6" stop-color="#2fd6e8" stop-opacity="0"/><stop offset=".93" stop-color="#2fd6e8" stop-opacity=".22"/><stop offset="1" stop-color="#2fd6e8" stop-opacity="0"/></radialGradient>
+          <linearGradient id="ndl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd09a"/><stop offset=".25" stop-color="#ff8a1d"/><stop offset="1" stop-color="#c84f00"/></linearGradient>
+          <linearGradient id="lcd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1a24"/><stop offset="1" stop-color="#050c12"/></linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".09"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <filter id="glw" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="nglw" x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <path d="M14 130Q14 44 120 34Q300 4 500 4Q700 4 880 34Q986 44 986 130V330Q986 394 912 396H88Q14 394 14 330Z" fill="url(#hous)" stroke="#2c343f" stroke-width="2"/>
+        <path d="M30 130Q32 58 126 50Q300 22 500 22Q700 22 874 50Q968 58 970 130" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="2"/>
+        <g id="gT"></g>
+        <g id="gS"></g>
+        <g transform="translate(500 0)">
+          <rect x="-136" y="72" width="272" height="262" rx="20" fill="#05080c" stroke="url(#chrome)" stroke-width="3"/>
+          <rect x="-126" y="82" width="252" height="242" rx="14" fill="url(#lcd)"/>
+          <g class="bl">
+            <image id="emb" href="img/emblem.webp" x="-40" y="88" width="80" height="80"/>
+            <line x1="-110" y1="174" x2="110" y2="174" stroke="#2fd6e8" stroke-opacity=".25"/>
+            <text id="lst" x="0" y="202" text-anchor="middle" font-family="Exo 2,sans-serif" font-weight="700" font-size="20" fill="#e9f6ff" letter-spacing="1">ZAPŁON WYŁĄCZONY</text>
+            <text id="lsub" x="0" y="224" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#8fb4c4">Naciśnij START</text>
+            <g font-family="Exo 2,sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="#4f6370" id="gear"><text x="-48" y="262" class="on">P</text><text x="-16" y="262">R</text><text x="16" y="262">N</text><text x="48" y="262">D</text></g>
+            <g transform="translate(-110 286) scale(.917)" font-family="Inter,sans-serif" font-size="11" fill="#8fb4c4">
+              <path d="M0 2h8v14H0zM8 6l4 3v6" fill="none" stroke="#8fb4c4" stroke-width="1.6"/>
+              <rect x="20" y="6" width="80" height="6" rx="3" fill="#1b2a35"/><rect x="20" y="6" width="56" height="6" rx="3" fill="#43dcf0"/>
+              <text x="0" y="32">E</text><text x="100" y="32" text-anchor="end">F</text>
+              <path d="M144 1v11M140 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M147 4h3M147 8h3" fill="none" stroke="#8fb4c4" stroke-width="1.6"/>
+              <rect x="160" y="6" width="80" height="6" rx="3" fill="#1b2a35"/><rect id="cool" x="160" y="6" width="6" height="6" rx="3" fill="#43dcf0"/>
+              <text x="160" y="32">C</text><text x="240" y="32" text-anchor="end">H</text>
+            </g>
+            <text id="clk" x="112" y="262" text-anchor="end" font-family="Inter,sans-serif" font-size="12" fill="#8fb4c4"></text>
+          </g>
+          <rect x="-126" y="82" width="252" height="242" rx="14" fill="url(#glass)" pointer-events="none"/>
+        </g>
+      </svg>
+      <div class="tl" aria-hidden="true">
+        <span class="tp" style="left:13.80%;top:38.50%"><img class="dash-ico blink" src="img/k/check.png" alt=""></span>
+        <span class="tp" style="left:19.00%;top:37.00%"><img class="dash-ico blink-immo" src="img/k/immo.png" alt=""></span>
+        <span class="tp" style="left:24.20%;top:38.50%"><img class="dash-ico blink" src="img/k/airbag_custom.png" alt=""></span>
+        <span class="tp" style="left:13.00%;top:48.00%"><img class="dash-ico " src="img/k/diesel.png" alt=""></span>
+        <span class="tp" style="left:25.00%;top:48.00%"><img class="dash-ico " src="img/k/aku.png" alt=""></span>
+        <span class="tp" style="left:75.80%;top:38.50%"><img class="dash-ico " src="img/k/abs.png" alt=""></span>
+        <span class="tp" style="left:81.00%;top:37.00%"><img class="dash-ico " src="img/k/brake.png" alt=""></span>
+        <span class="tp" style="left:86.20%;top:38.50%"><img class="dash-ico " src="img/k/esp.png" alt=""></span>
+        <span class="tp" style="left:75.00%;top:48.00%"><span class="eps-stack shift ry" style="display:block"><img class="eps-yellow" src="img/k/eps_yellow.png" alt=""><img class="eps-red" src="img/k/eps_red.png" alt=""></span></span>
+        <span class="tp" style="left:87.00%;top:48.00%"><svg class="dash-ico" viewBox="0 0 48 36" style="color:#ffa21d"><use href="#k-dpf"/></svg></span>
+      </div>
+      </div>
+      <div class="cbar"><button class="ssb" id="ssb" type="button" aria-label="Uruchom silnik"><span>ENGINE</span><i></i><b>START</b><span>STOP</span></button><small id="sbh">Naciśnij START, aby włączyć zapłon i uruchomić silnik</small></div>
+    </div>
+  </div>
+    <div class="w hgrid">
+    <div class="htx pre">
+      <div class="stage"><i></i>Projekt w przygotowaniu do uruchomienia działalności</div>
+      <h1 class="ph">EKOTRONIK SYSTEM — diagnostyka, elektronika samochodowa i autorskie rozwiązania pomiarowe</h1>
+      <p class="lead">Przygotowanie do uruchomienia niezależnej działalności mobilnej i stanowiska technicznego w rejonie Rumi i Kosakowa. Przedsięwzięcie opiera się na praktycznym doświadczeniu zawodowym, własnym zapleczu narzędziowym i rozwijanych projektach technicznych. Usługi są planowane – zostaną uruchomione po rejestracji działalności.</p>
+      <div class="loc"><svg><use href="#i-pin"/></svg>Planowany obszar: Rumia, Kosakowo i okolice, Trójmiasto</div>
+      <div class="cta">
+        <a class="btn pri" href="#projekt"><svg><use href="#i-info"/></svg>O projekcie</a>
+        <a class="btn sec" href="#rozwoj"><svg><use href="#i-sliders"/></svg>Rozwój i finansowanie</a>
+        <a class="btn sec" href="tel:+48504949149"><svg><use href="#i-tel"/></svg>504 949 149</a>
+        <a class="btn sec" href="#kontakt"><svg><use href="#i-mail"/></svg>Kontakt w sprawie współpracy</a>
+      </div>
+      <ul class="pts">
+        <li><svg><use href="#i-ok"/></svg>Planowana jednoosobowa działalność gospodarcza</li>
+        <li><svg><use href="#i-ok"/></svg>Mobilna diagnostyka i zaplecze techniczno-laboratoryjne</li>
+        <li><svg><use href="#i-ok"/></svg>Autorskie projekty sprzętu i oprogramowania</li>
+      </ul>
+    </div>
+    <template class="biz"><div class="htx">
+      <div class="loc"><svg><use href="#i-pin"/></svg>Rumia • Kosakowo • Reda • Wejherowo • Gdynia • Trójmiasto</div>
+      <h1>Sterowniki, immobilizery i elektronika auta. Z dojazdem do Ciebie</h1>
+      <p class="lead">Programowanie i klonowanie sterowników, kodowanie, naprawa układów DPF, EGR i AdBlue, systemy zabezpieczeń i uruchamianie unieruchomionych pojazdów. Dojazd do klienta i do warsztatu.</p>
+      <div class="cta">
+        <a class="btn pri" href="tel:+48504949149"><svg><use href="#i-tel"/></svg>Zadzwoń: 504 949 149</a>
+        <a class="btn sec" href="sms:+48504949149"><svg><use href="#i-sms"/></svg>SMS</a>
+        <a class="btn sec" href="https://wa.me/48504949149" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+        <a class="btn sec" href="#kontakt"><svg><use href="#i-mail"/></svg>Zapytanie o usługę</a>
+      </div>
+      <ul class="pts">
+        <li><svg><use href="#i-ok"/></svg>Kopia oryginalnego oprogramowania</li>
+        <li><svg><use href="#i-ok"/></svg>Dojazd do klienta</li>
+      </ul>
+    </div></template>
+    <div class="kn" id="menu">
+    <nav class="l" id="knl" aria-label="Usługi – część 1"></nav>
+    <div class="kula" role="img" aria-label="Obracająca się kula z logo EKOTRONIK SYSTEM">
+      <div class="pl"></div>
+      <canvas id="kulaCv" width="420" height="420" aria-hidden="true"></canvas>
+      <img class="rim" src="img/kula_rim.webp" alt="" width="480" height="480">
+    </div>
+    <nav class="r" id="knr" aria-label="Usługi – część 2"></nav>
+    </div>
+    <div class="lab">
+      <button class="labb" id="labb" type="button" aria-expanded="false" aria-controls="labp">
+        <img src="img/emblem.webp" alt="" width="46" height="46">
+        <span class="t">EKOTRONIK SYSTEM</span>
+        <span class="lb">LAB</span>
+        <svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="labp" id="labp"><div><p class="lnote"><b>Portfolio projektów w rozwoju.</b> Każdy projekt ma własny etap, ustalony na podstawie dostępnej dokumentacji (stan audytu: 19.12.2026). Grafiki to wizualizacje interfejsów, a linki prowadzą do symulacji działających w przeglądarce. Wyniki opisane jako „w symulacji” dotyczą modelu, a nie pomiarów z pojazdów. Żaden projekt nie jest przedstawiany jako gotowy do wdrożenia.</p><div class="lg" id="lg"></div><a class="lall" href="https://ekotronik.github.io/ecu-immo-elv/#galeria" target="_blank" rel="noopener">Cała sekcja LAB na stronie ekotronik.github.io →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="trust" aria-label="Najważniejsze informacje">
+  <div class="w tg pre">
+    <div><svg style="width:34px;height:30px;color:var(--acc);flex:none"><use href="#k-van"/></svg><span><b>Model mobilny</b><span style="display:block">Planowana obsługa u klienta i w warsztatach</span></span></div>
+    <div><img src="img/k/check.png" alt=""><span><b>Diagnoza przed naprawą</b><span style="display:block">Najpierw przyczyna, potem naprawa</span></span></div>
+    <div><svg style="width:34px;height:30px;color:var(--acc);flex:none"><use href="#k-clone"/></svg><span><b>Bezpieczne dane</b><span style="display:block">Kopia oprogramowania przed każdą zmianą</span></span></div>
+    <div><svg style="width:34px;height:30px;color:var(--acc);flex:none"><use href="#i-chip"/></svg><span><b>Autorskie technologie</b><span style="display:block">Projekty urządzeń i oprogramowania LAB</span></span></div>
+  </div>
+  <template class="biz"><div class="w tg">
+    <div><svg style="width:34px;height:30px;color:var(--acc);flex:none"><use href="#k-van"/></svg><span><b>Dojazd do klienta</b><span style="display:block">Trójmiasto i powiat wejherowski</span></span></div>
+    <div><img src="img/k/check.png" alt=""><span><b>Diagnoza przed naprawą</b><span style="display:block">Najpierw przyczyna, potem naprawa</span></span></div>
+    <div><svg style="width:34px;height:30px;color:var(--acc);flex:none"><use href="#k-clone"/></svg><span><b>Bezpieczne dane</b><span style="display:block">Kopia softu przed każdą zmianą</span></span></div>
+    <div><svg style="width:34px;height:30px;color:var(--acc);flex:none"><use href="#i-wrench"/></svg><span><b>Współpraca B2B</b><span style="display:block">Stałe warunki dla warsztatów</span></span></div>
+  </div></template>
+</section>
+
+<section id="projekt" class="pre">
+  <div class="w">
+    <h2>O projekcie</h2>
+    <p class="lead">EKOTRONIK SYSTEM powstaje na bazie praktycznego doświadczenia zawodowego w zaawansowanej diagnostyce i elektronice pojazdowej, programowaniu i naprawie sterowników, pomiarach oraz obsłudze mobilnej. Planowane przedsięwzięcie nie rozpoczyna nauki zawodu od podstaw. Porządkuje i rozwija istniejące kompetencje oraz posiadane zaplecze sprzętowo-programowe w formie niezależnej działalności gospodarczej.</p>
+    <ul class="kmp">
+      <li><svg><use href="#i-ok"/></svg>Zaawansowana diagnostyka elektryczna i elektroniczna pojazdów</li>
+      <li><svg><use href="#i-ok"/></svg>Programowanie, klonowanie i kodowanie sterowników</li>
+      <li><svg><use href="#i-ok"/></svg>Naprawa sterowników i modułów na poziomie podzespołów</li>
+      <li><svg><use href="#i-ok"/></svg>Pomiary oscyloskopowe, magistrale CAN/LIN, prąd spoczynkowy</li>
+      <li><svg><use href="#i-ok"/></svg>Obsługa mobilna u klienta i w warsztatach</li>
+      <li><svg><use href="#i-ok"/></svg>Projektowanie własnych urządzeń pomiarowych i oprogramowania</li>
+    </ul>
+    <h3 style="margin-top:44px;font-size:24px">Trzy obszary jednego przedsięwzięcia</h3>
+    <div class="ar ar3">
+      <article><span class="an">OBSZAR 1</span><svg><use href="#k-van"/></svg><h3>EKOTRONIK <b>MOBILE</b></h3><p>Planowane usługi zarobkowe: diagnostyka i elektronika samochodowa u klienta, w firmie lub w warsztacie, gdy naprawa jest możliwa w terenie, oraz niewielkie stanowisko do prac na stole (sterowniki, moduły). Stanowisko jest poszukiwane – nie jest to działający zakład.</p><a class="go" href="#uslugi">Planowany zakres usług →</a></article>
+      <article><span class="an">OBSZAR 2</span><svg><use href="#k-gauge"/></svg><h3>EKOTRONIK <b>LAB</b></h3><p>Własne prace techniczne: projekty urządzeń pomiarowych, oprogramowanie (w tym EKOTRONIK AI), prototypowanie i walidacja. Każdy projekt ma opisany udokumentowany etap.</p><button class="go" type="button" data-lab>Projekty LAB →</button></article>
+      <article><span class="an">OBSZAR 3</span><svg><use href="#i-info"/></svg><h3>EKOTRONIK <b>PRELAUNCH</b></h3><p>Aktualny stan całego przedsięwzięcia: kompetencje, posiadane zaplecze, przygotowanie stanowiska i potrzeby finansowe na start oraz na rozwój technologii.</p><a class="go" href="#rozwoj">Rozwój i finansowanie →</a></article>
+    </div>
+    <p class="disc">Opisane obszary to części jednego przedsięwzięcia, a nie odrębne podmioty. Rozpoczęcie działalności usługowej nie zależy od ukończenia projektów LAB. Kierunki rozwoju: cyfryzacja procesów diagnostycznych, automatyzacja pomiarów, integracja sprzętu i oprogramowania, wykorzystanie AI oraz naprawa podzespołów zamiast ich wymiany, co może ograniczać nieuzasadnioną wymianę części i ilość elektroodpadów.</p>
+  </div>
+</section>
+
+<section id="uslugi">
+  <div class="w">
+    <h2 class="pre">Planowany zakres usług</h2>
+    <p class="lead pre">Usługi planowane do uruchomienia po rejestracji działalności. Zakres opiera się na dotychczasowym doświadczeniu w diagnostyce i elektronice pojazdowej. Model: praca mobilna u klienta i w warsztatach oraz niewielkie stanowisko do prac niemożliwych w terenie – lokal jest poszukiwany w rejonie Rumi i Kosakowa. Strona nie przyjmuje obecnie zamówień.</p>
+    <template class="biz"><h2>Usługi</h2>
+    <p class="lead">Od pojedynczego kodowania po auto, które stoi i nie odpala. Podaj markę, model, rok i VIN, a powiem, co da się zrobić.</p></template>
+    <div class="sg" id="sg"></div>
+    <div class="note"><svg><use href="#i-info"/></svg><div><b>DPF, EGR i AdBlue.</b> Zakres obejmuje diagnostykę, naprawę i przywracanie zgodnej z przepisami sprawności układów. Usuwanie ani wyłączanie wymaganych układów kontroli emisji w pojazdach drogowych nie jest częścią oferty. <b>Systemy zabezpieczeń</b> – prace wyłącznie dla właściciela lub upoważnionego użytkownika pojazdu, po weryfikacji uprawnienia do pojazdu.</div></div>
+  </div>
+</section>
+
+<section id="osiagniecia" class="pre">
+  <div class="w">
+    <h2>Dotychczasowe osiągnięcia</h2>
+    <p class="lead">Co już zostało wykonane – potwierdzony zakres na podstawie dostępnej dokumentacji projektów (stan na 19.12.2026). Dalsze etapy, dla których materiały są jeszcze zbierane, nie są tu opisywane jako osiągnięte. Każdy punkt ma źródło w rejestrze dowodów. Symulacje są wyraźnie oddzielone od prób na sprzęcie.</p>
+    <p class="src" style="margin-top:10px">Jak czytać: <b>rzeczywiste</b> – kod, kompilacje, plik instalacyjny aplikacji, dokumentacja; <b>modelowe</b> – wyniki symulacji; <b>narzędzia komercyjne</b> – posiadane wyposażenie, nie własne rozwiązania; <b>próby na pojazdach</b> – kolejny etap.</p>
+    <div class="ach">
+      <article><h3>Kompetencje i zaplecze</h3><p>Doświadczenie w diagnostyce i elektronice pojazdowej, programowaniu i naprawie sterowników oraz pomiarach, opisane w sekcji „O projekcie”. Własne zaplecze narzędziowe do diagnostyki i programowania (narzędzia komercyjne; wykaz w dokumentacji dla instytucji). Własna strona techniczna rozwijana od lutego 2026 r., od listopada 2026 r. z czterema artykułami technicznymi o metodach pomiaru (prąd spoczynkowy, cęgi i dryf zera, magistrala CAN, kompresja względna).</p><div class="lk"><a href="#projekt">O projekcie →</a><a href="../artykuly/index.html?z=oferta" target="_blank" rel="noopener">Artykuły techniczne →</a></div></article>
+      <article><h3>Osiem projektów LAB</h3><p>Do listopada 2026 r. powstały projekty techniczne i działające symulacje ośmiu rozwiązań LAB. Historia części z nich jest dłuższa: panel ładowarki na Androida powstał w czerwcu 2026 r., a aplikacja asystenta w linii 2.x była rozwijana do października 2026 r.</p><div class="lk"><button type="button" data-lab>Wszystkie projekty LAB →</button></div></article>
+      <article><h3>Testy koncepcji pomiaru w symulacji</h3><ul><li>Kompresja względna: nieprawidłowość wykryta we wszystkich 32 przebiegach z wykrywalną usterką; przy znaczniku raz na cykl właściwy cylinder w 28 z 28. Test pokazał też granice metody: przy znaczniku co obrót numer cylindra jest niejednoznaczny, a równomierny spadek na wszystkich cylindrach nie jest wykrywalny.</li><li>Synchronizacja rozrządu: werdykt zgodny ze scenariuszem w 35 z 35 przebiegów; kąt różnił się od zadanego w modelu najwyżej o 0,38° OWK.</li></ul><p class="src">Testy modelu, 19.12.2026, miary liczone osobno. To spójność analizatora z modelem, a nie dokładność na silniku.</p><div class="lk"><button type="button" data-lab="kompresja">Karta: kompresja →</button><button type="button" data-lab="rozrzad">Karta: rozrząd →</button></div></article>
+      <article><h3>Logika urządzeń sprawdzona scenariuszami</h3><ul><li>EKOTRONIK CHARGER PRO: 15 z 15 scenariuszy (logika firmware v3.5, panel v2.1).</li><li>ECU BENCH CONTROLER: 10 z 10 scenariuszy (kolejność zasilania, zabezpieczenia).</li><li>Tester elektrozaworów PWM: 10 z 10 scenariuszy usterek.</li></ul><p class="src">Scenariusze modelu, 19.12.2026, sprawdzające logikę. Nie są miarą skuteczności urządzeń; sprzęt nie był w nich używany.</p><div class="lk"><button type="button" data-lab="charger">CHARGER →</button><button type="button" data-lab="ecubench">ECU BENCH →</button><button type="button" data-lab="pwm">Tester PWM →</button></div></article>
+      <article><h3>Oprogramowanie urządzeń i aplikacje</h3><ul><li>EKOTRONIK AI: aplikacja na tablet w linii 2.x – plik instalacyjny zbudowany i podpisany w automatycznym procesie (10.2026), testy automatyczne zaliczone; według dokumentacji projektu wersja 2.6.1 zainstalowana na tablecie.</li><li>Tester PWM: firmware do wersji 0.9.1 i aplikacja na tablet 2.10.1 kompilowane w automatycznym procesie (12.2026).</li></ul><p class="src">Kompilacja i instalacja to nie to samo co sprawdzone funkcje na pojeździe. Wersje 0.7.x wymieniane w symulacjach są w trakcie dokumentowania.</p><div class="lk"><button type="button" data-lab="asystent">EKOTRONIK AI →</button><button type="button" data-lab="pwm">Tester PWM →</button></div></article>
+      <article><h3>Wnioski do kolejnych etapów</h3><p>Priorytetem inwestycyjnym EKOTRONIK jest uruchomienie samodzielnej działalności usługowej oraz zapewnienie odpowiedniego zaplecza technicznego. Równolegle planowany jest dalszy rozwój autorskiego oprogramowania i urządzeń diagnostycznych, w tym udokumentowane próby na sprzęcie i pojazdach oraz pomiary porównawcze.</p><div class="lk"><a href="#rozwoj">Rozwój i inwestycje →</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="rozwoj" class="pre" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="w">
+    <h2>Rozwój i finansowanie</h2>
+    <p class="lead">Planowane kierunki inwestycji związane z uruchomieniem i rozwojem działalności. Ich celem jest poszerzenie zakresu możliwych napraw, większa niezależność od zewnętrznych pracowni i lepsza dostępność usług dla klientów i warsztatów.</p>
+    <div class="inv">
+      <article><h3>Zaplecze techniczno-laboratoryjne</h3><p>Uruchomienie własnego niedużego zaplecza do diagnostyki stanowiskowej, napraw i programowania sterowników.</p><span class="ef">Cel: naprawy wymagające pracy na stanowisku, bez oddawania ich na zewnątrz.</span></article>
+      <article><h3>Mobilne stanowisko diagnostyczne</h3><p>Rozbudowa wyposażenia do pracy u klienta i w warsztatach.</p><span class="ef">Cel: więcej usterek usuwanych na miejscu, bez lawety.</span></article>
+      <article><h3>Sprzęt, licencje i narzędzia</h3><p>Uzupełnienie specjalistycznego sprzętu pomiarowego, programatorów, licencji oprogramowania i narzędzi.</p><span class="ef">Cel: szerszy zakres obsługiwanych pojazdów i sterowników.</span></article>
+      <article><h3>Urządzenia pomiarowe i EKOTRONIK AI</h3><p>Dalszy rozwój autorskich projektów urządzeń pomiarowych oraz oprogramowania wspomagającego diagnostykę.</p><span class="ef">Cel: szybsza i lepiej udokumentowana diagnostyka.</span></article>
+      <article><h3>Testy, walidacja i dokumentacja</h3><p>Testy na rzeczywistym sprzęcie i pojazdach, walidacja, dokumentacja techniczna oraz przygotowanie do ewentualnej komercjalizacji.</p><span class="ef">Cel: potwierdzone możliwości i ograniczenia każdego projektu.</span></article>
+    </div>
+    <h3 style="margin-top:44px;font-size:24px">Dwie ścieżki finansowania</h3>
+    <div class="abc ab2">
+      <article><span class="l">A</span><h3>Uruchomienie działalności</h3><p><b>Pierwszeństwo.</b> Zdolność do świadczenia odpłatnych usług mobilnych po rejestracji działalności.</p><ul><li>uzupełnienie mobilnego wyposażenia diagnostycznego</li><li>brakujące licencje i programatory</li><li>zaplecze pomiarowe i małe stanowisko (najem lub adaptacja lokalu)</li></ul><p class="src">Spodziewany rezultat: uruchomione usługi MOBILE i prace na stanowisku. Posiadane wyposażenie nie jest wliczane do potrzeb.</p></article>
+      <article><span class="l">B</span><h3>Rozwój technologiczny</h3><p>Przejście projektów LAB od projektu i symulacji do prototypów, prób i walidacji.</p><ul><li>budowa brakujących elementów prototypów</li><li>przyrządy odniesienia do pomiarów porównawczych (np. oscyloskop, manometr kompresji)</li><li>dokumentacja, bezpieczeństwo, ewentualna komercjalizacja po spełnieniu wymagań</li></ul><p class="src">Spodziewany rezultat: udokumentowane próby i porównania z pomiarem odniesienia dla wybranych projektów.</p></article>
+    </div>
+    <p class="disc">Ścieżka A nie zależy od ukończenia projektów LAB. Kwoty i źródła finansowania są ustalane poza stroną.</p>
+    <h3 style="margin-top:44px;font-size:24px">Ścieżki priorytetowych projektów</h3>
+    <div class="path"><table>
+      <thead><tr><th>Projekt</th><th>Co już istnieje</th><th>Luka</th><th>Potrzebne do kolejnego etapu</th><th>Rezultat do zweryfikowania</th><th>Zastosowanie w działalności</th></tr></thead>
+      <tbody>
+        <tr><td>Analizator prądu spoczynkowego</td><td>Projekt techniczny, symulacja, artykuły o metodzie</td><td>Brak udokumentowanych prób z cęgami i pojazdem</td><td>Prototyp głowicy z cęgami, przyrząd odniesienia</td><td>Zgodność z pomiarem odniesienia na kilku autach</td><td>Diagnostyka rozładowywania akumulatora (MOBILE)</td></tr>
+        <tr><td>Analizator synchronizacji rozrządu</td><td>Projekt techniczny, test koncepcji w symulacji</td><td>Brak udokumentowanych prób w dostępnych źródłach</td><td>Prototyp wejść CKP/CMP, wzorce dla silników</td><td>Wynik zgodny z kontrolą mechaniczną rozrządu</td><td>Ocena rozrządu bez demontażu (MOBILE)</td></tr>
+        <tr><td>Analizator kompresji względnej</td><td>Projekt techniczny, test koncepcji w symulacji</td><td>Brak udokumentowanych prób w dostępnych źródłach</td><td>Cęgi i głowica, manometr do porównań</td><td>Zgodność wskazań z klasycznym pomiarem</td><td>Test przesiewowy przed demontażem (MOBILE)</td></tr>
+        <tr><td>ECU BENCH CONTROLER</td><td>Specyfikacja sprzętu, logika w symulacji</td><td>Dokumentacja zbudowanego kontrolera i prób do zebrania</td><td>Budowa prototypu, próby pod obciążeniem</td><td>Działanie zabezpieczeń na stanowisku</td><td>Praca ze sterownikami w zapleczu (LAB)</td></tr>
+        <tr><td>EKOTRONIK AI ASYSTENT</td><td>Aplikacja 2.x: zbudowany plik instalacyjny, testy automatyczne; symulacja funkcji prowadzonych</td><td>Brak udokumentowanych prób na tablecie z pojazdem i głowicą</td><td>Logi i zrzuty z tabletu, próby z głowicą na pojazdach</td><td>Lista funkcji potwierdzonych w próbach</td><td>Wsparcie diagnosty (AI)</td></tr>
+      </tbody></table></div>
+    <p class="disc">Opisane kierunki są planami i celami. Treść strony nie potwierdza uprawnienia do żadnej formy wsparcia. Nie oznacza przyznanego finansowania, kwalifikowalności wydatków ani gwarantowanych efektów. Wydatki już poniesione nie są częścią planu. Szczegółowy kosztorys jest przygotowywany poza stroną.</p>
+    <div class="panel o coop">
+      <h2>Współpraca</h2>
+      <p class="q">EKOTRONIK SYSTEM jest otwarty na współpracę biznesową, technologiczną i instytucjonalną w zakresie rozwoju nowoczesnych metod diagnostyki samochodowej, urządzeń pomiarowych oraz oprogramowania wspomagającego procesy diagnostyczne. Planowany rozwój obejmuje pozyskanie finansowania inwestycyjnego, wykorzystanie dostępnych instrumentów wsparcia przedsiębiorczości i dalszy rozwój autorskich technologii.</p>
+      <a class="btn pri" href="#kontakt"><svg><use href="#i-mail"/></svg>Kontakt w sprawie współpracy</a>
+    </div>
+  </div>
+</section>
+
+<template class="biz">
+<section id="mobilnie" style="padding-top:0">
+  <div class="w two">
+    <div class="panel o">
+      <h2>Auto stoi? Przyjadę do niego</h2>
+      <p class="lead">Unieruchomiony samochód nie musi jechać na lawecie. Po ustaleniu szczegółów przyjeżdżam pod dom, do firmy albo do warsztatu i naprawiam na miejscu, jeśli naprawa jest możliwa w terenie.</p>
+      <ul>
+        <li><svg><use href="#i-ok"/></svg>Uruchamianie po awarii immobilizera, ELV/ESCL lub sterownika</li>
+        <li><svg><use href="#i-ok"/></svg>Kodowanie i adaptacje po wymianie części w warsztacie</li>
+        <li><svg><use href="#i-ok"/></svg>Diagnoza i regeneracja serwisowa DPF na miejscu</li>
+      </ul>
+      <div class="area"><span>Rumia</span><span>Kosakowo</span><span>Reda</span><span>Wejherowo</span><span>Gdynia</span><span>Sopot</span><span>Gdańsk</span><span>Puck</span><span>okolice</span></div>
+      <a class="btn pri" href="tel:+48504949149"><svg><use href="#i-tel"/></svg>Umów dojazd</a>
+    </div>
+    <div class="panel" id="firmy">
+      <h2>Dla warsztatów i firm</h2>
+      <p class="lead">Masz klienta z usterką elektroniki, której nie robisz u siebie? Przyjadę z narzędziami<span data-need="adres"> albo przyjmę sterownik do pracowni</span>.</p>
+      <ul>
+        <li><svg><use href="#i-ok"/></svg>Programowanie, klonowanie i kodowanie na zlecenie warsztatu</li>
+        <li data-need="adres"><svg><use href="#i-ok"/></svg>Sterowniki przyjmowane osobiście lub wysyłką</li>
+        <li><svg><use href="#i-ok"/></svg>Szybki kontakt telefoniczny i terminy ustalane z wyprzedzeniem</li>
+      </ul>
+      <a class="btn sec" href="#kontakt"><svg><use href="#i-mail"/></svg>Zapytaj o współpracę</a>
+    </div>
+  </div>
+</section>
+
+<section id="jak" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="w">
+    <h2>Jak to wygląda</h2>
+    <p class="lead">Prosto i bez niespodzianek: wiesz, co będzie robione, zanim zacznę.</p>
+    <div class="steps">
+      <div class="st"><h3>Kontakt</h3><p>Dzwonisz lub piszesz: marka, model, rok, VIN i co się dzieje z autem.</p></div>
+      <div class="st"><h3>Diagnoza</h3><p>Sprawdzam przyczynę usterki i mówię, co trzeba zrobić i ile to potrwa.</p></div>
+      <div class="st"><h3>Usługa</h3><p>Na miejscu<span data-need="adres"> albo w pracowni</span>. Przed każdą zmianą robię kopię oryginalnego oprogramowania.</p></div>
+      <div class="st"><h3>Test i odbiór</h3><p>Sprawdzam auto razem z Tobą, kasuję błędy i oddaję gotowy samochód.</p></div>
+    </div>
+  </div>
+</section>
+</template>
+
+<section id="realizacje" hidden>
+  <div class="w">
+    <h2>Realizacje</h2>
+    <p class="lead">Wybrane zlecenia z pracowni i z dojazdów.</p>
+    <div class="rg" id="rg"></div>
+  </div>
+</section>
+
+<section id="obszar" class="pre" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="w ob">
+    <div>
+      <h2>Planowany obszar działalności</h2>
+      <p class="lead">Planowany obszar działalności: Rumia, Kosakowo i Trójmiasto. Lokalizacja zaplecza technicznego w trakcie ustalania.</p>
+      <p class="lead">Planowana obsługa mobilna obejmuje także Redę, Wejherowo, Puck i okolice. Dojazd będzie ustalany indywidualnie, gdy naprawa jest możliwa w terenie.</p>
+    </div>
+    <ul class="towns">
+      <li><b>Rumia</b><span>planowany obszar</span></li>
+      <li><b>Kosakowo</b><span>planowany obszar</span></li>
+      <li><b>Gdynia, Sopot, Gdańsk</b><span>Trójmiasto</span></li>
+      <li><b>Reda i Wejherowo</b><span>planowana obsługa mobilna</span></li>
+      <li><b>Puck</b><span>i okolice</span></li>
+      <li><b>Zaplecze techniczne</b><span>lokalizacja w trakcie ustalania</span></li>
+    </ul>
+  </div>
+</section>
+<template class="biz">
+<section id="obszar" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="w ob">
+    <div>
+      <h2>Elektronika samochodowa: Rumia, Kosakowo, Reda, Wejherowo i Trójmiasto</h2>
+      <p class="lead"><span data-need="adres">Pracownia: <span data-f="adres"></span>. </span>Programowanie i klonowanie sterowników, naprawę systemów zabezpieczeń i ELV/ESCL, kodowanie oraz diagnostykę układów DPF, EGR i AdBlue wykonuję dla kierowców i warsztatów z Rumi, Kosakowa, Redy, Wejherowa, Gdyni, Sopotu, Gdańska i Pucka.</p>
+      <p class="lead">Jeśli auto nie odpala albo stoi w trybie awaryjnym, po ustaleniu szczegółów przyjadę na miejsce, o ile naprawa jest możliwa w terenie.<span data-need="adres"> Sterownik można też dostarczyć lub wysłać do pracowni.</span></p>
+    </div>
+    <ul class="towns">
+      <li><b>Rumia</b><span>dojazd na miejscu</span></li>
+      <li><b>Kosakowo</b><span>dojazd do klienta</span></li>
+      <li><b>Reda</b><span>dojazd do klienta i warsztatów</span></li>
+      <li><b>Wejherowo</b><span>powiat wejherowski</span></li>
+      <li><b>Gdynia</b><span>dojazd po ustaleniu szczegółów</span></li>
+      <li><b>Sopot i Gdańsk</b><span>Trójmiasto</span></li>
+      <li><b>Puck</b><span>i okolice</span></li>
+    </ul>
+  </div>
+</section>
+</template>
+
+<section id="faq">
+  <div class="w">
+    <h2>Najczęstsze pytania</h2>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<section class="kon" id="kontakt">
+  <div class="w kgrid">
+    <div class="pre">
+      <h2>Kontakt w sprawie projektu</h2>
+      <p class="lead">Kontakt dla instytucji finansujących, partnerów technicznych oraz osób i firm, które mogą udostępnić niewielkie stanowisko warsztatowe w rejonie Rumi i Kosakowa. Strona nie przyjmuje obecnie zamówień usług ani rezerwacji.</p>
+      <div class="kc">
+        <a href="tel:+48504949149"><svg><use href="#i-tel"/></svg><span><b>+48 504 949 149</b><small>Rozmowa o projekcie i współpracy</small></span></a>
+        <a href="sms:+48504949149"><svg><use href="#i-sms"/></svg><span><b>SMS</b><small>Krótka wiadomość w sprawie projektu</small></span></a>
+        <a href="https://wa.me/48504949149" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span><b>WhatsApp</b><small>Wiadomość w sprawie projektu</small></span></a>
+        <a href="mailto:ekotronik2@wp.pl"><svg><use href="#i-mail"/></svg><span><b>ekotronik2@wp.pl</b><small>Finansowanie, współpraca techniczna, stanowisko</small></span></a>
+        <a href="#obszar"><svg><use href="#i-pin"/></svg><span><b>Rumia, Kosakowo i Trójmiasto</b><small>Planowany obszar działalności</small></span></a>
+      </div>
+    </div>
+    <template class="biz"><div>
+      <h2>Opisz usterkę, oddzwonię</h2>
+      <p class="lead">Najszybciej telefonicznie. Jeśli wolisz napisać, podaj VIN i opis objawów, a oddzwonię.</p>
+      <div class="kc">
+        <a href="tel:+48504949149"><svg><use href="#i-tel"/></svg><span><b>+48 504 949 149</b><small>Zadzwoń</small></span></a>
+        <a href="sms:+48504949149"><svg><use href="#i-sms"/></svg><span><b>SMS</b><small>Napisz krótko: auto, VIN i objaw</small></span></a>
+        <a href="https://wa.me/48504949149" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span><b>WhatsApp</b><small>Możesz od razu wysłać zdjęcia błędów i licznika</small></span></a>
+        <a href="mailto:ekotronik2@wp.pl"><svg><use href="#i-mail"/></svg><span><b>ekotronik2@wp.pl</b><small>Napisz, odpowiem</small></span></a>
+        <a href="#mobilnie"><svg><use href="#i-pin"/></svg><span><b>Rumia i okolice</b><small>Dojazd na terenie Trójmiasta i powiatu wejherowskiego</small></span></a>
+      </div>
+    </div></template>
+    <form id="f" novalidate>
+      <h3 class="pre">Wiadomość w sprawie projektu</h3>
+      <label class="pre">Imię<input id="p-imie" name="imie" autocomplete="given-name"></label>
+      <label class="pre">Organizacja (opcjonalnie)<input id="p-org" name="organizacja" autocomplete="organization"></label>
+      <label class="pre full">Telefon lub e-mail<input id="p-kon" name="kontakt" autocomplete="email"></label>
+      <label class="pre full">Temat<select id="p-tem" name="temat"><option value="">Wybierz temat</option><option>Informacje o przedsięwzięciu</option><option>Współpraca biznesowa</option><option>Współpraca technologiczna</option><option>Finansowanie</option><option>Inne</option></select></label>
+      <label class="pre full">Wiadomość<textarea id="p-opis" name="wiadomosc" placeholder="Czego dotyczy wiadomość?"></textarea></label>
+      <template class="biz"><h3>Zapytanie o usługę</h3>
+      <label>Imię<input id="f-imie" name="imie" autocomplete="given-name"></label>
+      <label>Telefon<input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel"></label>
+      <label>Marka, model, rok<input id="f-auto" name="auto" placeholder="np. VW Passat 2.0 TDI 2015"></label>
+      <label>VIN (opcjonalnie)<input id="f-vin" name="vin" maxlength="17" style="text-transform:uppercase"></label>
+      <label class="full">Usługa<select id="f-usl" name="usluga"></select></label>
+      <label class="full">Opis usterki<textarea id="f-opis" name="opis" placeholder="Co się dzieje z autem, od kiedy, jakie błędy pokazuje?"></textarea></label></template>
+      <p class="fnote">Przycisk „Wyślij e-mailem” otwiera program pocztowy z gotową wiadomością. Wiadomość zostanie wysłana dopiero po kliknięciu „Wyślij” w programie pocztowym. Bez programu pocztowego użyj „Kopiuj treść” i wklej ją w e-mail na ekotronik2@wp.pl. Formularz nie zapisuje ani nie przesyła danych nigdzie indziej.</p>
+      <div class="fa">
+        <button class="btn pri" type="submit"><svg><use href="#i-mail"/></svg>Wyślij e-mailem</button>
+        <button class="btn sec" type="button" id="cp">Kopiuj treść</button>
+      </div>
+      <p id="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w fg">
+    <span class="pre">© <span class="yr">2026</span> EKOTRONIK SYSTEM – projekt w przygotowaniu do uruchomienia działalności. Planowany obszar: Rumia, Kosakowo i Trójmiasto.</span>
+    <template class="biz"><span>© <span class="yr">2026</span> <span data-f="nazwa">EKOTRONIK SYSTEM</span> – elektronika samochodowa<span data-need="adres">, <span data-f="adres"></span></span><span data-need="nip"> • NIP <span data-f="nip"></span></span><span data-need="regon"> • REGON <span data-f="regon"></span></span></span></template>
+    <span>Artykuły techniczne i projekty LAB: <a href="https://ekotronik.github.io/ecu-immo-elv/">ekotronik.github.io/ecu-immo-elv</a></span>
+  </div>
+</footer>
+
+<div class="call"><a class="btn pri" href="tel:+48504949149"><svg><use href="#i-tel"/></svg>Zadzwoń</a><a class="btn sec" href="sms:+48504949149" aria-label="SMS"><svg><use href="#i-sms"/></svg>SMS</a><a class="btn sec" href="https://wa.me/48504949149" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg>WhatsApp</a></div>
+
+<script>
+{
+const BIZ=SITE_MODE==='BUSINESS';
+/* --- przełączenie treści wg trybu: <template class="biz"> = tylko BUSINESS, class="pre" = tylko PRELAUNCH --- */
+if(BIZ){
+ document.querySelectorAll('template.biz').forEach(t=>t.replaceWith(t.content));
+ document.querySelectorAll('.pre').forEach(e=>e.remove());
+ document.querySelectorAll('[data-need]').forEach(e=>{if(!String(FIRMA[e.dataset.need]||'').trim())e.remove()});
+ document.querySelectorAll('[data-f]').forEach(e=>{const v=String(FIRMA[e.dataset.f]||'').trim();if(v)e.textContent=v});
+}
+const U=[
+ {k:'check',t:'Programowanie sterowników',d:'Odczyt i zapis oprogramowania sterowników silnika, skrzyni biegów i modułów komfortu.',l:['ECU, TCU, BCM/BSI, moduły ABS i airbag','Przez OBD, na stole (bench) i w trybie boot','Aktualizacje i naprawa uszkodzonego oprogramowania']},
+ {i:'k-clone',t:'Klonowanie sterowników',d:'Przeniesienie danych ze starego sterownika na używany lub nowy, bez wizyty w ASO.',l:['Klon ECU, TCU, BCM i modułów immo','Zachowanie kodowania i adaptacji immobilizera','Auto działa jak przed awarią']},
+ {i:'k-inj',t:'Kodowanie i adaptacje',d:'Dopasowanie nowych części i modułów do samochodu po naprawie lub wymianie.',l:['Kodowanie wtryskiwaczy i modułów','Adaptacje po wymianie części','Aktywacja i dezaktywacja funkcji']},
+ {i:'k-gauge',t:'Modyfikacje oprogramowania',d:'Zmiany w oprogramowaniu sterowników wykonywane na kopii, z możliwością powrotu do oryginału, bez ingerencji w wymagane układy kontroli emisji.',l:['Optymalizacja pracy silnika','Usuwanie błędów oprogramowania','Zawsze zachowany plik fabryczny']},
+ {i:'k-dpf',t:'Naprawa układów DPF, EGR, AdBlue',d:'Diagnostyka, naprawa i przywracanie zgodnej z przepisami sprawności układów oczyszczania spalin, gdy auto wchodzi w tryb awaryjny.',l:['Diagnostyka, regeneracja serwisowa i adaptacje DPF','Zawory EGR, czujniki, przepływomierze','Pompy, czujniki NOx i moduły AdBlue/SCR','Naprawa na miejscu po ustaleniu szczegółów, jeśli jest możliwa w terenie'],hl:1},
+ {i:'k-van',t:'Usługi mobilne',d:'Dojazd do klienta, firmy lub warsztatu z kompletem narzędzi diagnostycznych i programatorów.',dp:'Planowany dojazd do klienta, firmy lub warsztatu z narzędziami diagnostycznymi i programatorami. Główny model planowanej działalności.',l:['Rumia, Kosakowo, Reda, Wejherowo, Trójmiasto','Prace na miejscu, gdy naprawa jest możliwa w terenie'],lb:['Terminy ustalane telefonicznie'],hl:1},
+ {k:'eps_yellow',t:'Uruchamianie pojazdów',d:'Diagnostyka braku rozruchu po awarii immobilizera, blokady kierownicy lub sterownika i przywrócenie rozruchu, gdy naprawa jest możliwa.',l:['Naprawa i emulacja ELV/ESCL','Diagnostyka i naprawa układu immobilizera','Przywracanie komunikacji modułów','Tylko dla właściciela lub upoważnionego użytkownika pojazdu']},
+ {k:'immo',b:1,t:'Diagnostyka i naprawa uszkodzonych systemów zabezpieczeń',n:'Systemy zabezpieczeń',d:'Gdy uszkodzony immobilizer, alarm lub dodatkowe odcięcie zapłonu blokuje sprawny samochód. Możliwość naprawy ocenia się po diagnozie.',l:['Uszkodzone systemy immobilizera','Niesprawne alarmy i ich moduły','Wtórnie montowane odcięcia zapłonu','Wyłącznie dla właściciela lub upoważnionego użytkownika, po weryfikacji uprawnienia do pojazdu']},
+ {k:'aku',t:'Naprawa modułów elektronicznych',d:'Naprawa sterowników i modułów na poziomie podzespołów: diagnostyka obwodów, wymiana uszkodzonych elementów SMD i odtwarzanie ścieżek, zamiast kosztownej wymiany modułu na nowy.',l:['Pomiary oscyloskopowe i diagnostyka obwodów','Stopnie zasilania, sterowniki wyjść, interfejsy CAN/LIN','Prąd spoczynkowy, sygnały czujników i elementów wykonawczych']}
+];
+const F_PRE=[["Na jakim etapie jest EKOTRONIK SYSTEM?", "Przedsięwzięcie jest przygotowywane do uruchomienia jako jednoosobowa działalność gospodarcza. Trwa planowanie inwestycji, przygotowanie zaplecza oraz rozwój projektów LAB. Usługi zostaną uruchomione po rejestracji działalności."], ["Gdzie będzie prowadzona działalność?", "Planowany obszar działalności: Rumia, Kosakowo i Trójmiasto, a w ramach obsługi mobilnej także Reda, Wejherowo, Puck i okolice. Lokalizacja zaplecza technicznego jest w trakcie ustalania."], ["Czy projekty LAB są gotowymi urządzeniami?", "Nie. Projekty LAB są na różnych etapach rozwoju. Wszystkie mają projekt techniczny i działającą symulację, a część także rozwijane oprogramowanie (aplikacja asystenta, firmware testera PWM). Udokumentowane próby na pojazdach są kolejnym etapem. Żaden projekt nie jest przedstawiany jako gotowy do wdrożenia. Grafiki na stronie to wizualizacje interfejsów, a linki prowadzą do symulacji w przeglądarce. Etap każdego projektu jest opisany na jego karcie wraz z odwołaniem do źródła, a wyniki symulacji są oddzielone od prób na sprzęcie."], ["Jakie jest podejście do układów DPF, EGR i AdBlue?", "Planowany zakres obejmuje diagnostykę, naprawę i przywracanie zgodnej z przepisami sprawności tych układów. Usuwanie ani wyłączanie wymaganych układów kontroli emisji w pojazdach drogowych nie jest częścią oferty."], ["Kto będzie mógł zlecić prace przy immobilizerze lub zabezpieczeniach?", "Prace przy systemach zabezpieczeń będą wykonywane wyłącznie dla właściciela lub upoważnionego użytkownika pojazdu, po weryfikacji uprawnienia do pojazdu. Możliwość naprawy zależy od wyniku diagnozy."], ["W jakich sprawach można się kontaktować już teraz?", "W sprawie informacji o przedsięwzięciu, finansowania, współpracy technicznej oraz udostępnienia niewielkiego stanowiska warsztatowego. Zamówienia usług będą przyjmowane dopiero po rejestracji działalności."]];
+const F_BIZ=[
+ ['Czy dojeżdżasz do klienta?','Tak. Na terenie Rumi, Kosakowa, Redy, Wejherowa i Trójmiasta przyjeżdżam pod dom, firmę albo do warsztatu. Dojazd ustalamy po omówieniu szczegółów, jeśli naprawa jest możliwa w terenie.'],
+ ['Czy diagnostyka jest płatna?','Tak. Diagnostyka jest usługą odpłatną. Jej zakres i koszt ustalamy przed rozpoczęciem pracy.'],
+ ['Co z oryginalnym oprogramowaniem?','Przed każdą zmianą robię pełną kopię oryginalnych danych sterownika. W razie potrzeby można wrócić do stanu fabrycznego.'],
+ ['Jak naprawiasz układy DPF, EGR i AdBlue?','Diagnozuję przyczynę, naprawiam i przywracam zgodną z przepisami sprawność układu. Nie usuwam ani nie wyłączam wymaganych układów kontroli emisji w pojazdach drogowych.'],
+ ['Kto może zlecić prace przy immobilizerze lub zabezpieczeniach?','Właściciel lub upoważniony użytkownik pojazdu. Przed rozpoczęciem pracy weryfikuję uprawnienie do pojazdu. Możliwość naprawy zależy od wyniku diagnozy.'],
+ ['Jakie marki obsługujesz?','Większość popularnych marek europejskich i azjatyckich. Najlepiej zapytaj, podając VIN, wtedy od razu sprawdzę konkretny sterownik.'],
+ ...(String(FIRMA.adres||'').trim()?[['Czy mogę wysłać sam sterownik?','Tak. Warsztaty i klienci indywidualni mogą dostarczyć lub wysłać sterownik do pracowni. Przed wysyłką zadzwoń, ustalimy szczegóły.']]:[])
+];
+const F=BIZ?F_BIZ:F_PRE;
+const AREA=['Rumia','Kosakowo','Reda','Wejherowo','Gdynia','Sopot','Gdańsk','Puck'];
+if(BIZ){
+ document.title='EKOTRONIK SYSTEM – programowanie sterowników, systemy zabezpieczeń, DPF/EGR/AdBlue | Rumia, Kosakowo, Trójmiasto';
+ const dsc='Programowanie i klonowanie sterowników ECU, kodowanie, naprawa DPF/EGR/AdBlue zgodna z przepisami, uruchamianie aut, systemy zabezpieczeń. Dojazd do klienta – Rumia, Kosakowo, Reda, Wejherowo, Trójmiasto. Tel. 504 949 149.';
+ document.querySelector('meta[name="description"]').content=dsc;
+ document.querySelectorAll('script[data-ld="pre"]').forEach(e=>e.remove());
+ const lb={"@context":"https://schema.org","@type":"AutomotiveBusiness","name":String(FIRMA.nazwa||'').trim()||'EKOTRONIK SYSTEM',"image":"img/logo.webp","telephone":"+48504949149","email":"ekotronik2@wp.pl","areaServed":AREA,"description":dsc,
+  "hasOfferCatalog":{"@type":"OfferCatalog","name":"Usługi","itemListElement":U.map(x=>({"@type":"Offer","itemOffered":{"@type":"Service","name":x.t}}))}};
+ if(String(FIRMA.adres||'').trim())lb.address={"@type":"PostalAddress","streetAddress":FIRMA.adres,"addressLocality":FIRMA.miasto||'',"addressCountry":"PL"};
+ if(String(FIRMA.nip||'').trim())lb.taxID=FIRMA.nip;
+ const lf={"@context":"https://schema.org","@type":"FAQPage","mainEntity":F.map(([q,a])=>({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))};
+ [lb,lf].forEach(o=>{const e=document.createElement('script');e.type='application/ld+json';e.dataset.ld='biz';e.textContent=JSON.stringify(o);document.head.appendChild(e)});
+}
+const ico=s=>s.k?`<img src="img/k/${s.k}.png" alt=""${s.b?' class="bl"':''}>`:`<svg><use href="#${s.i}"/></svg>`;
+document.getElementById('sg').innerHTML=U.map((s,n)=>`<article class="s${s.hl?' hl':''}" id="u${n}"><div class="ic">${ico(s)}</div>${BIZ?'':'<span class="tag">Planowana usługa</span>'}<h3>${s.t}</h3><p>${!BIZ&&s.dp?s.dp:s.d}</p><ul>${[...s.l,...(BIZ&&s.lb?s.lb:[])].map(x=>`<li>${x}</li>`).join('')}</ul><a class="back" href="#menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>Powrót do menu usług</a></article>`).join('');
+document.getElementById('faqList').innerHTML=F.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+const btn=(s,n)=>`<a href="#u${n}" data-n="${n}">${ico(s)}<span>${s.n||s.t}</span></a>`;
+document.getElementById('knl').innerHTML=U.slice(0,5).map((s,n)=>btn(s,n)).join('');
+document.getElementById('knr').innerHTML=U.slice(5).map((s,n)=>btn(s,n+5)).join('');
+const kn=document.querySelector('.kn');
+function arcLayout(){
+ const as=[...kn.querySelectorAll('a')];
+ kn.classList.add('arc');const W=kn.clientWidth;
+ if(W<460){kn.classList.remove('arc');as.forEach(a=>{a.removeAttribute('style');a.querySelector('.bg')?.remove();a.querySelectorAll('img,svg').forEach(e=>e.removeAttribute('style'))});kn.removeAttribute('style');return}
+ const D=Math.min(420,W*.36),Rr=D/2,G=Rr*1.17,h=Math.round(Math.max(40,Math.min(58,W*.052))),H=D+40,cx=W/2,cy=H/2,fs=Math.max(11,Math.min(15,W/78)),ic=Math.max(20,Math.min(38,W*.033));
+ kn.style.setProperty('--d',D+'px');kn.style.setProperty('--h',H+'px');
+ const sides=[[...document.querySelectorAll('#knl a')],[...document.querySelectorAll('#knr a')]];
+ sides.forEach((list,side)=>{
+  const n=list.length,p=Math.min(h+16,(2*Rr+10-h)/(n-1));
+  list.forEach((a,i)=>{
+   const yc=(i-(n-1)/2)*p,top=cy+yc-h/2,yT=yc-h/2,yB=yc+h/2;
+   const xi=y=>Math.sqrt(Math.max(0,G*G-y*y));
+   const near=Math.min(xi(yT),xi(yB)),xm=xi(yc);
+   const outer=Math.min(8,Math.max(0,cx-G-120)),r=Math.min(10,h/5);
+   let L,bw,d;
+   if(side===0){L=outer;bw=cx-near-L;const Xt=cx-xi(yT)-L,Xb=cx-xi(yB)-L;
+    d=`M${r} 0H${Xt.toFixed(1)}A${G.toFixed(1)} ${G.toFixed(1)} 0 0 0 ${Xb.toFixed(1)} ${h}H${r}Q0 ${h} 0 ${h-r}V${r}Q0 0 ${r} 0Z`;
+    a.style.paddingRight=(bw-(cx-xm-L)+fs)+'px';a.style.paddingLeft=fs*.8+'px';a.style.flexDirection='row-reverse';a.style.textAlign='right'}
+   else{L=cx+near;bw=W-outer-L;const Xt=cx+xi(yT)-L,Xb=cx+xi(yB)-L;
+    d=`M${Xt.toFixed(1)} 0H${bw-r}Q${bw} 0 ${bw} ${r}V${h-r}Q${bw} ${h} ${bw-r} ${h}H${Xb.toFixed(1)}A${G.toFixed(1)} ${G.toFixed(1)} 0 0 0 ${Xt.toFixed(1)} 0Z`;
+    a.style.paddingLeft=(cx+xm-L+fs)+'px';a.style.paddingRight=fs*.8+'px'}
+   Object.assign(a.style,{left:L+'px',top:top+'px',width:bw+'px',height:h+'px',fontSize:fs+'px',gap:fs*.6+'px'});a.querySelectorAll('img,svg:not(.bg)').forEach(e=>{e.style.width=ic+'px';e.style.height=ic*.74+'px'});
+   let bg=a.querySelector('.bg');if(!bg){a.insertAdjacentHTML('afterbegin','<svg class="bg" aria-hidden="true"><path/></svg>');bg=a.querySelector('.bg')}
+   bg.setAttribute('viewBox',`0 0 ${bw} ${h}`);bg.querySelector('path').setAttribute('d',d);
+  });
+ });
+}
+arcLayout();new ResizeObserver(arcLayout).observe(kn);
+kn.addEventListener('click',e=>{const a=e.target.closest('a[data-n]');if(!a)return;const c=document.getElementById('u'+a.dataset.n);c.classList.add('fl');setTimeout(()=>c.classList.remove('fl'),1800)});
+const LB=(typeof LAB_URL==='string'&&LAB_URL)?LAB_URL:'lab/';
+/* Projekty LAB – dane z audytu (AUDYT_PROJEKTOW_LAB.md, REJESTR_DOWODOW_LAB.csv).
+   status: KONCEPCJA | PROJEKT TECHNICZNY | PROTOTYP | TESTY | WALIDACJA | GOTOWY DO WDROŻENIA | ETAP DO POTWIERDZENIA
+   statusDate: data ostatniego udokumentowanego stanu; mod: [moduł, etap, uzasadnienie]; ev: identyfikatory dowodów.
+   Pole puste = nie jest wyświetlane. Nowy dowód: dopisz go w rejestrze i tutaj, zmień status tylko z dowodem. */
+const LP=[{"id":"AI","k":"asystent","t":"EKOTRONIK AI ASYSTENT","u":"asystent.html","media":"Grafika projektu i symulacja aplikacji","prob":"Diagnostyka złożonych usterek wymaga wielu pomiarów w ustalonej kolejności; łatwo pominąć krok albo źle odczytać wynik.","cel":"Celem jest aplikacja na Androida, która prowadzi diagnostę przez pomiar krok po kroku i porządkuje wyniki.","status":"PROTOTYP","statusDate":"2026-10-18","mod":[["Sprzęt","ETAP DO POTWIERDZENIA","wspólna głowica pomiarowa: brak zdjęć, schematów i logów w dostępnych źródłach"],["Aplikacja / APK","PROTOTYP","linia 2.x: plik instalacyjny zbudowany i podpisany w automatycznym procesie 18.10.2026; według dokumentacji projektu wersja 2.6.1 zainstalowana na tablecie warsztatowym; linia 0.7.x wskazana w opisach symulacji – plik i związek z linią 2.x do potwierdzenia"],["Algorytmy","PROJEKT TECHNICZNY","logika sesji i porządkowania odczytów z testami automatycznymi; reguły diagnostyczne bez potwierdzonych progów są celowo wyłączone"],["Symulacja","DZIAŁA (model)","symulacja 8 funkcji prowadzonych w przeglądarce"],["Dokumentacja","PROJEKT TECHNICZNY","dokumentacja wydań od 2.4.9, raporty techniczne i dokument główny projektu (10.2026)"]],"wynik":"Aplikacja na tablet w linii 2.x: plik instalacyjny zbudowany i podpisany w automatycznym procesie (10.2026), testy automatyczne oprogramowania zaliczone; według dokumentacji projektu wersja 2.6.1 zainstalowana na tablecie. Brak udokumentowanych prób z pojazdem.","tech_now":"Aplikacja Android (linia 2.x) z modułem porządkowania odczytów sesji i testami automatycznymi; osobno symulacja funkcji prowadzonych w przeglądarce.","tech_plan":"Aplikacja współpracująca z głowicą pomiarową EKO i prowadząca diagnostę przez pomiar krok po kroku.","chrono":[["2026-10-18","Linia 2.x: dokumentacja wydania 2.6.1 (R3) i kandydat R4, testy automatyczne, plik instalacyjny zbudowany i podpisany w automatycznym procesie"],["2026-10-18","Według dokumentacji projektu wersja 2.6.1 (R3) zainstalowana na tablecie warsztatowym"],["2026-11-10","Symulacja aplikacji: 8 funkcji prowadzonych, panel odwzorowujący wersję 0.7.89"],["2026-11-11","Ostatnia zmiana strony projektu"]],"done":"Aplikacja w linii 2.x (kod, wydania, testy automatyczne, zbudowany plik instalacyjny) oraz symulacja funkcji prowadzonych. Asystent z założenia nie kasuje błędów, nie koduje, nie programuje i nie wykonuje testów aktywnych.","proby":"Potwierdzony zakres: zbudowanie i podpisanie pliku instalacyjnego oraz testy automatyczne oprogramowania. Instalacja wersji 2.6.1 na tablecie wynika z dokumentacji projektu (bez logów). Próby z pojazdem i głowicą: dalszy etap niezweryfikowany.","weryf":"Które funkcje działają w zainstalowanej wersji, praca na tablecie (wydajność, pamięć), połączenie z głowicą, związek linii 0.7.x z linią 2.x, progi ocen.","dalej":"Zrzuty ekranów i logi z tabletu, lista funkcji potwierdzonych w próbach, plik linii 0.7.x. Etap docelowy: TESTY.","zast":"Narzędzie wspierające pracę diagnosty w planowanej działalności; ewentualnie produkt dla warsztatów po walidacji.","ev":["LAB-AI-001","LAB-AI-002","LAB-AI-003","LAB-AI-004","LAB-AI-005","LAB-AI-006","LAB-AI-007"]},{"id":"PRAD","k":"prad","t":"Analizator prądu spoczynkowego","u":"prad-spoczynkowy.html","media":"Wizualizacja interfejsu (symulacja)","prob":"Szukanie upływu prądu metodą prób jest czasochłonne, a pomiar przed pełnym uśpieniem auta daje mylące wyniki.","cel":"Projekt zakłada pomiar prądu uśpienia cęgami z korektą dryfu zera, rozpoznanie etapów usypiania auta i ocenę wyniku względem normy.","status":"PROJEKT TECHNICZNY","statusDate":"2026-11-11","mod":[["Sprzęt","ETAP DO POTWIERDZENIA","strona projektu: głowica i cęgi nie były używane w tej symulacji; materiały z prób (wersja 0.7.23, próba obciążenia 21 W, wgrywanie firmware) nie były dostępne w audycie"],["Firmware","ETAP DO POTWIERDZENIA","kod i logi wgrywania niedostępne"],["Aplikacja / APK","ETAP DO POTWIERDZENIA","symulacja odwzorowuje ekran aplikacji; plik aplikacji niedostępny"],["Algorytmy","PROJEKT TECHNICZNY","etapy usypiania i korekta dryfu zaimplementowane w symulacji; normy robocze"],["Symulacja","DZIAŁA (model)","symulacja w przeglądarce"],["Dokumentacja","PROJEKT TECHNICZNY","artykuły o metodzie"]],"wynik":"Zaimplementowano w symulacji rozpoznawanie etapów usypiania i korektę dryfu cęgów; działanie na pojeździe wymaga weryfikacji.","tech_now":"Symulacja w przeglądarce: model przebiegów prądu, etapy A–F, lista zdarzeń, werdykt.","tech_plan":"Głowica pomiarowa EKO z cęgami prądowymi i pomiarem dwukierunkowym, ekran w aplikacji.","chrono":[["2026-11-08","Symulacja analizatora w galerii LAB"],["2026-11-08","Ekran pomiaru i monitor magistrali CAN jak w aplikacji (symulacja)"],["2026-11-08","Artykuły techniczne: prąd spoczynkowy, cęgi i dryf zera (po niezależnej weryfikacji treści)"],["2026-11-11","Ostatnia zmiana strony projektu"]],"done":"Model metody pomiaru i symulacja ekranu. Przypisanie poboru do konkretnego odbiornika jest celem projektu, a nie funkcją potwierdzoną.","proby":"Potwierdzony zakres na podstawie dostępnych materiałów: symulacja metody. Deklaracja właściciela „prototyp i testy”: dalszy etap niezweryfikowany – materiały z prób nie były dostępne w audycie.","weryf":"Odczyt cęgów i kalibracja, rozpoznanie uśpienia na różnych autach, skuteczność korekty dryfu, normy i progi (robocze).","dalej":"Zdjęcia prototypu, logi pomiarów z pojazdów, porównanie z multimetrem w szeregu z akumulatorem. Etap docelowy: TESTY, potem WALIDACJA.","zast":"Szybsza diagnostyka rozładowywania akumulatora w usługach mobilnych.","ev":["LAB-PRAD-001","LAB-PRAD-002","LAB-PRAD-003"]},{"id":"CAN","k":"can","t":"Analizator CAN (EKO-CAN)","u":"analizator-can.html","media":"Wizualizacja interfejsu (symulacja)","prob":"Usterki sieci CAN (terminatory, zwarcia, zakłócenia) trudno zlokalizować bez oscyloskopu i doświadczenia w odczycie przebiegów.","cel":"Projekt zakłada ocenę sygnału elektrycznego i komunikacji magistrali CAN oraz pomiar rezystancji terminacji przy wyłączonej sieci.","status":"PROJEKT TECHNICZNY","statusDate":"2026-11-13","mod":[["Sprzęt","ETAP DO POTWIERDZENIA","strona: niesprawdzony na sprzęcie; dokumentacja wariantu sprzętowego niedostępna"],["Firmware","ETAP DO POTWIERDZENIA","kod niedostępny"],["Aplikacja / APK","ETAP DO POTWIERDZENIA","symulacja zgodna z aplikacją 0.7.91 wg opisu; pliku nie było"],["Algorytmy","PROJEKT TECHNICZNY","ocena przebiegów, ramek i terminacji w symulacji"],["Symulacja","DZIAŁA (model)","symulacja w przeglądarce"],["Dokumentacja","PROJEKT TECHNICZNY","artykuł o magistrali CAN"]],"wynik":"Zaimplementowano w symulacji ocenę przebiegów CAN-H/CAN-L, ramek i rezystancji terminacji; działanie na pojeździe wymaga weryfikacji.","tech_now":"Symulacja w przeglądarce: przebiegi z modelu, nakładka bitów, wzorce usterek, eksport raportu.","tech_plan":"Głowica EKO z szybkim pomiarem napięcia i odbiorem ramek CAN. LIN, CAN FD i aktywna transmisja nie są udokumentowane.","chrono":[["2026-11-08","Symulacja w galerii LAB"],["2026-11-08","Artykuł techniczny o magistrali CAN"],["2026-11-12","Symulacja dostosowana do aplikacji 0.7.91 (progi oporu, obciążenie, raport ramki)"],["2026-11-13","Nowe nazwy, napięcia w czasie, eksport – ostatnia zmiana"]],"done":"Model i symulacja ocen elektrycznych i komunikacyjnych.","proby":"Potwierdzony zakres: symulacja ocen elektrycznych i komunikacyjnych. Próby na magistrali pojazdu: dalszy etap niezweryfikowany. LIN i CAN FD nie są udokumentowane w dostępnych źródłach.","weryf":"Szybki pomiar napięcia na sprzęcie, wierność przebiegów, trafność wzorców usterek na rzeczywistych sieciach.","dalej":"Budowa i próby głowicy na sieciach CAN pojazdów, porównanie z oscyloskopem. Etap docelowy: PROTOTYP, potem TESTY.","zast":"Diagnostyka sieci pojazdowych w usługach mobilnych i laboratoryjnych.","ev":["LAB-CAN-001","LAB-CAN-002","LAB-CAN-003"]},{"id":"KOMP","k":"kompresja","t":"Analizator kompresji względnej","u":"kompresja-wzgledna.html","media":"Wizualizacja interfejsu (symulacja)","prob":"Klasyczny pomiar kompresji wymaga demontażu świec lub wtryskiwaczy; szybki test przesiewowy może skrócić diagnostykę.","cel":"Celem jest wskazanie cylindra o niższym sprężaniu przez porównanie cylindrów między sobą na podstawie prądu rozrusznika. To ocena względna, a nie pomiar ciśnienia w barach.","status":"PROJEKT TECHNICZNY","statusDate":"2026-11-11","mod":[["Sprzęt","ETAP DO POTWIERDZENIA","cęgi i głowica nie były używane w tej symulacji"],["Firmware","ETAP DO POTWIERDZENIA","—"],["Aplikacja / APK","ETAP DO POTWIERDZENIA","—"],["Algorytmy","PROJEKT TECHNICZNY","porównanie cylindrów sprawdzone w modelu; ograniczenia: równomierny spadek, znacznik co obrót"],["Symulacja","DZIAŁA (model)","test przydatności przeliczony z surowych wyników"],["Dokumentacja","PROJEKT TECHNICZNY","artykuł o metodzie"]],"wynik":"W teście koncepcji w symulacji (model, nie silnik): wykryto nieprawidłowość we wszystkich 32 przebiegach z wykrywalną usterką, a przy znaczniku raz na cykl wskazano właściwy cylinder w 28 z 28. Przy znaczniku co obrót numer cylindra był niejednoznaczny, a równomierny spadek na wszystkich cylindrach nie jest wykrywalny tą metodą. Brak fałszywych alarmów w przebiegach kontrolnych.","tech_now":"Fizyczny model rozruchu (moment gazów, geometria korbowodu, prąd rozrusznika) i analizator pracujący na próbkach jak z głowicy.","tech_plan":"Cęgi prądowe na przewodzie rozrusznika i znacznik cylindra 1, analiza w głowicy EKO lub aplikacji.","chrono":[["2026-11-08","Symulacja w galerii LAB, artykuł o metodzie"],["2026-11-08","Ekran pomiaru i test przydatności koncepcji (symulacja)"],["2026-11-11","Ostatnia zmiana strony projektu"],["2026-12-19","Wyniki testu przeliczone osobno dla każdej miary (korekta audytu)"]],"done":"Model fizyczny, analizator i test przydatności koncepcji w symulacji.","proby":"Test koncepcji w symulacji, przeliczony 19.12.2026 z surowych wyników 48 przebiegów: wykrycie nieprawidłowości 32/32 (scenariusze z wykrywalną usterką); trafny cylinder 28/28 (znacznik raz na cykl); scenariusz 8 (znacznik co obrót, zadany C3): 4 przebiegi wyłączone jako niejednoznaczne – wskazano C2; scenariusz 11 (jednakowa nieszczelność wszystkich cylindrów): niewykryty 0/4 – ograniczenie metody; scenariusz 9: brak wniosku 4/4 (poprawna odmowa); przypadki kontrolne bez usterki: 8/8 bez alarmu, w osobnej serii 16/16. Brak udokumentowanych prób na silniku w dostępnych źródłach.","weryf":"Zachowanie prawdziwego rozrusznika i cęgów, porównanie z klasycznym pomiarem kompresji, progi −10% i −15% (robocze).","dalej":"Próby na silnikach ze znanym stanem i porównanie z manometrem. Etap docelowy: TESTY, potem WALIDACJA.","zast":"Test przesiewowy w diagnostyce mobilnej przed decyzją o demontażu.","ev":["LAB-KOMP-001","LAB-KOMP-002","LAB-KOMP-003","LAB-KOMP-004"]},{"id":"ROZ","k":"rozrzad","t":"Analizator synchronizacji rozrządu","u":"kontrola-rozrzadu.html","media":"Wizualizacja interfejsu (symulacja)","prob":"Przestawiony rozrząd lub rozciągnięty łańcuch daje objawy podobne do innych usterek, a demontaż jest kosztowny.","cel":"Projekt zakłada pomiar położenia impulsu CMP względem luki koła CKP 60-2, wyrażonego w stopniach obrotu wału korbowego (OWK), i porównanie z wzorcem.","status":"PROJEKT TECHNICZNY","statusDate":"2026-11-11","mod":[["Sprzęt","ETAP DO POTWIERDZENIA","czujniki i głowica nie były używane w tej symulacji; zapis próby A–B (248 obr/min) i wersje 0.7.44–0.7.48 niedostępne"],["Firmware","ETAP DO POTWIERDZENIA","—"],["Aplikacja / APK","ETAP DO POTWIERDZENIA","—"],["Algorytmy","PROJEKT TECHNICZNY","kąt CMP względem luki CKP w ° OWK sprawdzony w modelu"],["Symulacja","DZIAŁA (model)","test przydatności przeliczony z surowych wyników"],["Dokumentacja","PROJEKT TECHNICZNY","opis metody na stronie projektu"]],"wynik":"W teście koncepcji w symulacji (model, nie silnik) werdykt był zgodny ze scenariuszem w 35 z 35 przebiegów, w tym 10 przebiegów, w których poprawnym wynikiem był brak wniosku. Kąt wyznaczony przez analizator różnił się od kąta zadanego w modelu średnio o 0,06°, najwyżej o 0,38° OWK.","tech_now":"Model przebiegów CKP 60-2 i CMP (1 impuls na 720°, silnik 4-cylindrowy, jeden wałek), analiza czasu zboczy.","tech_plan":"Czujniki CKP i CMP na wejściach głowicy EKO; wzorzec offsetu dla danego silnika.","chrono":[["2026-11-08","Symulacja w galerii LAB"],["2026-11-08","Ekran pomiaru i test przydatności koncepcji (symulacja)"],["2026-11-11","Ostatnia zmiana strony projektu"],["2026-12-19","Definicja kąta i niepewność sprawdzone w audycie"]],"done":"Model i analizator kąta, test przydatności koncepcji w symulacji.","proby":"Test koncepcji w symulacji (19.12.2026): 35/35 zgodnych werdyktów (7 scenariuszy × 5 przebiegów, 3 rodzaje czujników); błąd kąta względem wartości zadanej w modelu: średnio 0,06°, maks. 0,38° OWK w 75 pomiarach etapowych (największy przy 248 obr/min i 6 zdarzeniach). Wzorzec 100,0° jest demonstracyjny, nie dotyczy konkretnego silnika. Brak udokumentowanych prób na silniku w dostępnych źródłach; historyczna wartość 100,350° nie jest diagnozą.","weryf":"Zachowanie prawdziwych czujników i okablowania, wzorce dla konkretnych silników, progi T1 = 2° i T2 = 6° (robocze).","dalej":"Próby na silnikach o znanym ustawieniu, porównanie z kontrolą mechaniczną (blokady rozrządu). Etap docelowy: TESTY, potem WALIDACJA.","zast":"Ocena rozrządu bez demontażu w diagnostyce mobilnej.","ev":["LAB-ROZ-001","LAB-ROZ-002","LAB-ROZ-003","LAB-ROZ-004"]},{"id":"BENCH","k":"ecubench","t":"ECU BENCH CONTROLER","u":"ecu-bench-controler.html","media":"Wizualizacja interfejsu (symulacja)","prob":"Praca ze sterownikiem silnika poza autem wymaga właściwej kolejności zasilania i ochrony obwodów przed zwarciem.","cel":"Projekt zakłada kontroler stanowiska, który podaje zasilanie na zaciski 30, 75, 15 i 50 w kolejności jak w aucie, mierzy prąd każdego obwodu i wyłącza obwód z przeciążeniem.","status":"PROJEKT TECHNICZNY","statusDate":"2026-11-11","mod":[["Sprzęt","ETAP DO POTWIERDZENIA","specyfikacja komponentów udokumentowana; zbudowanie niepotwierdzone w dostępnych źródłach"],["Firmware","ETAP DO POTWIERDZENIA","kod niedostępny"],["Algorytmy","PROJEKT TECHNICZNY","logika kolejności zasilania i zabezpieczeń"],["Symulacja","DZIAŁA (model)","10 scenariuszy modelu"],["Dokumentacja","PROJEKT TECHNICZNY","specyfikacja na stronie projektu"]],"wynik":"Logika kolejności zasilania, limitu START i wyłączania przeciążonego obwodu zaimplementowana w symulacji (10 z 10 scenariuszy modelu). Działanie i bezpieczeństwo sprzętu wymagają prób.","tech_now":"Symulacja panelu i ekranu kontrolera, scenariusze testowe logiki.","tech_plan":"Kontroler z przekaźnikami w kaskadzie, pomiarem prądu i napięcia każdego wyjścia, ekranem dotykowym i kontrolą komunikacji CAN.","chrono":[["2026-11-11","EKOTRONIK SIM CORE (symulator stacyjki) jako osobny projekt"],["2026-11-11","ECU BENCH CONTROLER zastępuje SIM CORE"],["2026-11-11","Opis działania i specyfikacja sprzętu na stronie projektu"],["2026-12-19","Scenariusze logiki uruchomione w audycie: 10/10"]],"done":"Specyfikacja sprzętu, symulacja logiki sterowania, zabezpieczeń i autotestu.","proby":"Scenariusze w symulacji (19.12.2026): 10/10 zgodnych z oczekiwaniami modelu – to nie jest skuteczność urządzenia. Próby zbudowanego stanowiska: dalszy etap niezweryfikowany.","weryf":"Zbudowanie kontrolera, reakcja zabezpieczeń na zwarcie i przeciążenie w rzeczywistości, odporność na zakłócenia.","dalej":"Budowa prototypu i próby pod obciążeniem z dokumentacją. Etap docelowy: PROTOTYP, potem TESTY.","zast":"Wyposażenie planowanego zaplecza laboratoryjnego (praca ze sterownikami na stole).","ev":["LAB-BENCH-001","LAB-BENCH-002","LAB-BENCH-003"]},{"id":"CHG","k":"charger","t":"EKOTRONIK CHARGER PRO","u":"ekotronik-charger.html","media":"Wizualizacja interfejsu (symulacja)","prob":"Ładowanie bez nadzoru wiąże się z ryzykiem przegrzania i brakiem informacji o przebiegu ładowania.","cel":"Projekt zakłada moduł nadzoru fabrycznej ładowarki (obecnie hulajnogi elektrycznej) z pomiarem napięcia, prądu i temperatury, przekaźnikiem i łącznością LTE z panelem w telefonie.","status":"PROJEKT TECHNICZNY","statusDate":"2026-11-12","mod":[["Sprzęt","ETAP DO POTWIERDZENIA","strona: moduł niesprawdzony z v3.5; wcześniejsze wersje możliwe – brak dokumentacji"],["Firmware","PROJEKT TECHNICZNY","v3.5 wg strony sprawdzony testami na komputerze; pliku nie było"],["Aplikacja / APK","PROJEKT TECHNICZNY","panel v2.1 w repozytorium; wcześniejszy panel na Androida w osobnym repozytorium (06.2026)"],["Algorytmy","PROJEKT TECHNICZNY","zabezpieczenia ładowania w logice"],["Symulacja","DZIAŁA (model)","15 scenariuszy modelu"],["Dokumentacja","ETAP DO POTWIERDZENIA","schematy i dokumentacja wcześniejszych wersji niedostępne"]],"wynik":"Panel v2.1 i logika firmware v3.5 odwzorowane w symulacji (15 z 15 scenariuszy modelu). Wcześniejszy panel na Androida powstał w czerwcu 2026 r. Moduł z v3.5 nie był uruchomiony.","tech_now":"Symulacja: panel v2.1 bez zmian, port logiki firmware v3.5, broker MQTT w przeglądarce, 15 scenariuszy.","tech_plan":"Moduł z przekaźnikiem, pomiarami i modemem LTE, komunikacja MQTT z panelem.","chrono":[["2026-06-05","Panel EKOTRONIK CHARGER PRO na Androida (aplikacja webowa, MQTT) w osobnym repozytorium"],["2026-11-12","Symulacja z panelem v2.1 i logiką firmware v3.5 (15 scenariuszy)"],["2026-11-12","Panel zgodny też z firmware v3.4 – wskazuje wcześniejszą wersję"],["2026-12-19","Scenariusze uruchomione w audycie: 15/15"]],"done":"Panel w telefonie, port logiki firmware w symulacji, scenariusze zabezpieczeń.","proby":"Scenariusze w symulacji (19.12.2026): 15/15 zgodnych z modelem – to nie jest skuteczność urządzenia. Próby modułu z ładowarką: dalszy etap niezweryfikowany.","weryf":"Uruchomienie firmware v3.5 w module, praca z ładowarką pod obciążeniem, zakres pomiaru napięcia (w scenariuszu: obecny zakres do 36 V), łączność LTE.","dalej":"Próby modułu z rzeczywistą ładowarką i dokumentacja. Etap docelowy: PROTOTYP, potem TESTY.","zast":"Nadzór ładowania w zastosowaniach serwisowych (kierunek do analizy).","ev":["LAB-CHG-001","LAB-CHG-002","LAB-CHG-003","LAB-CHG-004"]},{"id":"PWM","k":"pwm","t":"Tester elektrozaworów PWM","u":"tester-elektrozaworow-pwm.html","media":"Wizualizacja interfejsu (symulacja)","prob":"Elektrozawór może mieć poprawną rezystancję, a mimo to źle pracować mechanicznie.","cel":"Projekt zakłada sterowanie cewką zaworu przez PWM, pomiar prądu i napięcia oraz ocenę ruchu tłoczka ze zmian indukcyjności, w porównaniu z modelem sprawnego zaworu.","status":"PROJEKT TECHNICZNY","statusDate":"2026-12-06","mod":[["Sprzęt","PROJEKT TECHNICZNY","schemat sprzętu v2 i przypisanie wyprowadzeń opisane w dokumentacji repozytorium; zbudowanie i uruchomienie do potwierdzenia (zdjęcia, logi)"],["Firmware","KOMPILACJA POTWIERDZONA","wersje 0.4–0.9.1 (27.11–06.12.2026), kompilacja w automatycznym procesie; uruchomienie w urządzeniu do potwierdzenia"],["Aplikacja / APK","APK ZBUDOWANE","aplikacja na tablet 2.10.1 zbudowana w automatycznym procesie; zapis surowych pomiarów do pliku"],["Algorytmy","PROJEKT TECHNICZNY","7 faz testu, przemiatanie, wstępne kryteria diagnostyczne (0.8.0)"],["Symulacja","DZIAŁA (model)","10 scenariuszy usterek; nagrania demonstracyjne z silnika testu na komputerze"],["Dokumentacja","PROJEKT TECHNICZNY","protokoły BLE i aplikacji, instrukcja wgrywania, aktualizacje"]],"wynik":"Firmware do wersji 0.9.1 i aplikacja na tablet 2.10.1 kompilują się w automatycznym procesie (12.2026); schemat sprzętu v2 opisany. Logika testu sprawdzona w 10 z 10 scenariuszy modelu. Uruchomienie w urządzeniu wymaga potwierdzenia.","tech_now":"Firmware dla wersji z ekranem i bez ekranu, aplikacja na tablet z łączem Bluetooth, symulacja i silnik testu na komputerze.","tech_plan":"Tester stanowiskowy z mostkiem mocy, pomiarem prądu i napięcia, ekranem dotykowym.","chrono":[["2026-11-27","Symulacja testera z 10 usterkami (firmware v1); repozytorium firmware z ekranem"],["2026-11-29","Firmware 0.5.0 dla sprzętu według schematu v2, aplikacja na tablet 2.5"],["2026-11-30","Aplikacja zapisuje surowe dane każdego testu do pliku"],["2026-12-05","Firmware 0.8.0: wstępne kryteria diagnostyczne"],["2026-12-06","Firmware 0.9.1, aplikacja 2.10.1 – ostatnia kompilacja"]],"done":"Firmware w kilkunastu wersjach, aplikacja na tablet, dokumentacja protokołów i schematu, symulacja.","proby":"Potwierdzony zakres: kompilacja firmware i aplikacji, scenariusze modelu 10/10. Poprawki pamięci dla zapasowej płytki i łącza Bluetooth pośrednio sugerują uruchomienia na sprzęcie, ale brak logów i zdjęć – dalszy etap niezweryfikowany. Nagrania demonstracyjne pochodzą z silnika testu na komputerze, nie z zaworów.","weryf":"Uruchomienie firmware w urządzeniu (logi, zdjęcia), pomiary na zaworach sprawnych i uszkodzonych, wstępne kryteria diagnostyczne.","dalej":"Zdjęcia zbudowanego testera, pliki z zapisanymi pomiarami, próby na zaworach o znanym stanie. Etap docelowy: PROTOTYP, potem TESTY.","zast":"Tester stanowiskowy w planowanym zapleczu laboratoryjnym.","ev":["LAB-PWM-001","LAB-PWM-002","LAB-PWM-003","LAB-PWM-004","LAB-PWM-005","LAB-PWM-006","LAB-PWM-007"]}];
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const md=d=>{const m=/^(\d{4})-(\d{2})/.exec(d||'');return m?m[2]+'.'+m[1]:''};
+const dd=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||'');return m?m[3]+'.'+m[2]+'.'+m[1]:esc(d)};
+const sec=(h,b)=>b?`<dt>${h}</dt><dd>${b}</dd>`:'';
+document.getElementById('lg').innerHTML=LP.map(p=>`<article class="lc" id="lab-${p.k}"><figure><img src="img/lab/${p.k}.webp" alt="${esc(p.t)} – ${esc(p.media)}" loading="lazy" width="480" height="270"><figcaption>${esc(p.media)}</figcaption></figure><div><span class="stt">${esc(p.status||'ETAP DO POTWIERDZENIA')}${p.statusDate?' · stan na '+md(p.statusDate):''}</span><h3>${esc(p.t)}</h3><p>${esc(p.prob)}</p>${p.wynik?`<p class="res"><b>Rezultat:</b> ${esc(p.wynik)}</p>`:''}<details><summary>Karta projektu</summary><dl>${sec('1. Cel i problem techniczny',esc(p.cel))}${sec('2. Technologia',(p.tech_now?'<b>Obecnie:</b> '+esc(p.tech_now)+'<br>':'')+(p.tech_plan?'<b>Projektowana:</b> '+esc(p.tech_plan):''))}${sec('Etapy obszarów (sprzęt, firmware, aplikacja, algorytmy, symulacja, dokumentacja)',p.mod&&p.mod.length?'<ul>'+p.mod.map(m=>`<li><b>${esc(m[0])}:</b> ${esc(m[1])} – ${esc(m[2])}</li>`).join('')+'</ul>':'')}${sec('3. Kamienie milowe',p.chrono&&p.chrono.length?'<ul>'+p.chrono.map(c=>`<li>${dd(c[0])} – ${esc(c[1])}</li>`).join('')+'</ul>':'')}${sec('4. Co wykonano',esc(p.done))}${sec('5. Próby i wyniki',esc(p.proby))}${sec('6. Do weryfikacji i ograniczenia',esc(p.weryf))}${sec('7. Dalszy rozwój',esc(p.dalej))}${sec('8. Możliwe zastosowanie',esc(p.zast))}${sec('Dowody',p.ev&&p.ev.length?esc(p.ev.join(', '))+' (rejestr dowodów)':'')}</dl></details><a href="${LB}${p.u}?z=oferta&amp;k=${p.k}" target="_blank" rel="noopener">Otwórz symulację projektu →</a></div></article>`).join('');
+const labb=document.getElementById('labb'),labp=document.getElementById('labp');
+const openLab=k=>{if(labb.getAttribute('aria-expanded')!=='true'){labb.setAttribute('aria-expanded','true');labp.classList.add('open')}const c=k&&document.getElementById('lab-'+k);setTimeout(()=>{(c||labb).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});if(c){c.classList.add('fl');setTimeout(()=>c.classList.remove('fl'),1800)}},c?480:60)};
+document.querySelectorAll('[data-lab]').forEach(b=>b.addEventListener('click',()=>openLab(b.dataset.lab)));
+const labHash=()=>{const h=location.hash.slice(1);if(h==='galeria'||h==='labb'||h==='labp')openLab();else if(h.startsWith('lab-')&&document.getElementById(h))openLab(h.slice(4))};addEventListener('hashchange',labHash);labHash();
+labb.addEventListener('click',()=>{const o=labb.getAttribute('aria-expanded')!=='true';labb.setAttribute('aria-expanded',o);labp.classList.toggle('open',o);if(o)setTimeout(()=>labb.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}),60)});
+document.getElementById('sg').addEventListener('click',e=>{const a=e.target.closest('.back');if(!a)return;e.preventDefault();document.getElementById('menu').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})});
+// Realizacje: dopisz wpisy, a sekcja pojawi się sama, np. {img:'img/real/1.webp',t:'Klon ECU – VW Passat B8',d:'Przeniesienie danych po zalaniu sterownika.'}
+const REAL=[];
+if(REAL.length){const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');document.getElementById('rg').innerHTML=REAL.map(r=>`<figure class="rc" style="margin:0"><img src="${esc(r.img)}" alt="${esc(r.t)}" loading="lazy" width="800" height="600"><div><b>${esc(r.t)}</b><p>${esc(r.d)}</p></div></figure>`).join('');document.getElementById('realizacje').hidden=false}
+const sel=document.getElementById('f-usl');
+if(sel)sel.innerHTML=['Wybierz usługę',...U.map(s=>s.t),'Inne'].map((t,k)=>`<option value="${k?t:''}">${t}</option>`).join('');
+kula();
+cluster();
+document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear());
+function cluster(){
+ const NS='http://www.w3.org/2000/svg',cl=document.getElementById('cl'),A=-130,SW=260;
+ const pt=(cx,cy,r,a)=>[cx+r*Math.sin(a*Math.PI/180),cy-r*Math.cos(a*Math.PI/180)];
+ const f=n=>n.toFixed(1);
+ function gauge(id,cx,cy,R,max,minor,major,lab,fs,red,unit,mult){
+  const ang=v=>A+SW*v/max;let h='';
+  h+=`<circle cx="${cx}" cy="${cy}" r="${R+16}" fill="url(#chrome)"/><circle cx="${cx}" cy="${cy}" r="${R+10}" fill="#030507"/><circle cx="${cx}" cy="${cy}" r="${R+4}" fill="url(#face)"/>`;
+  h+=`<circle class="bl" cx="${cx}" cy="${cy}" r="${R+4}" fill="url(#bglow)"/>`;
+  if(red){const [x1,y1]=pt(cx,cy,R-6,ang(red)),[x2,y2]=pt(cx,cy,R-6,ang(max));h+=`<path class="lit" d="M${f(x1)} ${f(y1)}A${R-6} ${R-6} 0 0 1 ${f(x2)} ${f(y2)}" stroke="#ff2a2a" stroke-width="9" fill="none" filter="url(#glw)"/>`}
+  h+=`<g class="lit" filter="url(#glw)">`;
+  for(let v=0;v<=max+1e-6;v+=minor){const M=Math.abs(v/major-Math.round(v/major))<1e-6,a=ang(v),[x1,y1]=pt(cx,cy,R-1,a),[x2,y2]=pt(cx,cy,R-(M?20:10),a),rr=red&&v>=red;
+   h+=`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${rr?'#ff6a5a':'#eaf6ff'}" stroke-width="${M?4:2}" stroke-linecap="round"/>`}
+  for(let v=0;v<=max+1e-6;v+=lab){const [x,y]=pt(cx,cy,R-(fs>24?44:40),ang(v));h+=`<text x="${f(x)}" y="${f(y+fs*.36)}" text-anchor="middle" font-family="Exo 2,sans-serif" font-weight="700" font-size="${fs}" fill="${red&&v>=red?'#ff6a5a':'#f2f8ff'}">${Math.round(v/mult)}</text>`}
+  h+=`</g><g class="lit"><text x="${cx}" y="${cy+76}" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#8fb4c4" letter-spacing="1">${unit}</text></g>`;
+  h+=`<text class="lit" id="${id}d" x="${cx}" y="${cy+52}" text-anchor="middle" font-family="Exo 2,sans-serif" font-weight="700" font-size="22" fill="#eaf6ff">0</text>`;
+  h+=`<g id="${id}n" transform="rotate(${A} ${cx} ${cy})"><path d="M${cx-5} ${cy+26}L${cx-1.6} ${cy-R+12}L${cx+1.6} ${cy-R+12}L${cx+5} ${cy+26}Z" fill="url(#ndl)" filter="url(#nglw)"/></g>`;
+  h+=`<circle cx="${cx}" cy="${cy}" r="17" fill="url(#chrome)"/><circle cx="${cx}" cy="${cy}" r="12" fill="#0b0f15"/><circle cx="${cx}" cy="${cy}" r="3" fill="#ff8a1d"/>`;
+  document.getElementById(id).innerHTML=h;
+  return {n:document.getElementById(id+'n'),d:document.getElementById(id+'d'),cx,cy,max,v:0,t:0,vel:0};
+ }
+ const T=gauge('gT',190,204,146,8000,250,1000,1000,30,6500,'×1000 obr/min',1000);
+ const S=gauge('gS',810,204,146,260,10,20,20,19,0,'km/h',1);
+ const emb=document.getElementById('emb'),st=document.getElementById('lst'),sub=document.getElementById('lsub'),cool=document.getElementById('cool'),btn=document.getElementById('ssb'),hint=document.getElementById('sbh'),clk=document.getElementById('clk');
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const tick=()=>{const d=new Date();clk.textContent=d.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})};tick();setInterval(tick,20000);
+ let state='off',timers=[],idle=false,raf=0,last=0;
+ const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
+ const msg=(a,b)=>{st.textContent=a;sub.textContent=b};
+ const eio=p=>p<.5?4*p*p*p:1-(-2*p+2)**3/2,eo=p=>1-(1-p)**3;
+ function set(g,val,dur=0,ez=eo){g.a=g.v;g.b=val;g.t0=performance.now();g.dur=dur;g.ez=ez;if(!dur)g.v=val}
+ function step(ts){
+  const now=performance.now();
+  for(const g of [T,S]){
+   if(g.dur){const p=Math.min(1,(now-g.t0)/g.dur);g.v=g.a+(g.b-g.a)*g.ez(p);if(p>=1)g.dur=0}
+   let v=g.v;if(g===T&&idle&&!g.dur)v+=Math.sin(ts/110)*9+Math.sin(ts/47)*5;
+   g.n.setAttribute('transform',`rotate(${(A+SW*v/g.max).toFixed(2)} ${g.cx} ${g.cy})`);
+  }
+  if(!reduce){const c=Math.cos(ts/6000*2*Math.PI);emb.setAttribute('transform',`translate(0 128) scale(${c.toFixed(3)} 1) translate(0 -128)`);emb.setAttribute('opacity',(.7+.3*Math.abs(c)).toFixed(2))}
+  T.d.textContent=state==='run'||state==='crank'?Math.round(T.v/10)*10:'0';
+  S.d.textContent=Math.round(S.v);
+  raf=requestAnimationFrame(step);
+ }
+ function clear(){timers.forEach(clearTimeout);timers=[]}
+ function start(){
+  clear();state='ign';idle=false;cl.className='cl on ign';later(1300,()=>{if(state!=='off')cl.className='cl on'});btn.classList.add('go');btn.setAttribute('aria-label','Wyłącz silnik');
+  msg('ZAPŁON WŁĄCZONY','Test kontrolek i wskaźników');hint.textContent='Test systemu…';
+  if(reduce){run();return}
+  later(300,()=>{set(T,8000,1000,eio);set(S,260,1000,eio)});
+  later(1500,()=>{set(T,0,1000,eio);set(S,0,1000,eio)});
+  later(2700,()=>{state='crank';msg('ROZRUCH','Komunikacja ECU • IMMO • ELV');set(T,260,150)});
+  [300,210,290,200,280,220].forEach((r,k)=>later(2900+k*110,()=>set(T,r,100,eio)));
+  later(3600,()=>set(T,1350,320));
+  later(3920,()=>{set(T,820,900,eio);run()});
+ }
+ function run(){
+  state='run';idle=true;cl.className='cl on run';if(reduce)set(T,820);
+  msg('SILNIK PRACUJE','ECU • IMMO • ELV  OK');hint.textContent='Silnik pracuje. Naciśnij STOP, aby wyłączyć';
+  cool.setAttribute('width','52');
+  document.querySelector('#gear .on').setAttribute('fill','#43dcf0');
+ }
+ function stop(){
+  clear();state='off';idle=false;set(T,0,reduce?0:700);set(S,0,reduce?0:700);cl.className='cl';btn.classList.remove('go');btn.setAttribute('aria-label','Uruchom silnik');
+  msg('ZAPŁON WYŁĄCZONY','Naciśnij START');hint.textContent='Naciśnij START, aby włączyć zapłon i uruchomić silnik';
+  cool.style.transition='none';cool.setAttribute('width','6');requestAnimationFrame(()=>cool.style.transition='');
+  document.querySelector('#gear .on').setAttribute('fill','#4f6370');
+ }
+ btn.addEventListener('click',()=>state==='off'?start():stop());
+ raf=requestAnimationFrame(step);
+ const ioC=new IntersectionObserver(e=>{if(e[0].isIntersecting){ioC.disconnect();setTimeout(()=>{if(state==='off')start()},500)}},{threshold:.4});ioC.observe(cl);
+}
+function kula(){
+ const cv=document.getElementById('kulaCv');if(!cv.getContext)return;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const S=Math.round((cv.getBoundingClientRect().width||400)*Math.min(devicePixelRatio||1,1.5));cv.width=S;cv.height=S;
+ const ctx=cv.getContext('2d'),img=new Image();
+ img.onload=()=>{
+  const W=img.width,H=img.height,t=document.createElement('canvas');t.width=W;t.height=H;
+  const tc=t.getContext('2d');tc.drawImage(img,0,0);let tex;try{tex=tc.getImageData(0,0,W,H).data}catch(e){if(!img.dataset.zap){img.dataset.zap=1;const z=document.createElement('script');z.src='img/kula_tex.js';z.onload=()=>{if(window.KULA_TEX)img.src=window.KULA_TEX};document.head.appendChild(z)}return}
+  const R=S/2,c=(S-1)/2,n=S*S,ok=new Uint8Array(n),ub=new Float32Array(n),ro=new Int32Array(n),sh=new Float32Array(n);
+  for(let y=0;y<S;y++)for(let x=0;x<S;x++){
+   const nx=(x-c)/R,ny=-(y-c)/R,r2=nx*nx+ny*ny;if(r2>=1)continue;
+   const nz=Math.sqrt(1-r2),i=y*S+x;ok[i]=1;ub[i]=(Math.atan2(nx,nz)/(2*Math.PI)+.25)*W;
+   ro[i]=Math.min(H-1,Math.max(0,Math.floor((.5-Math.asin(ny)/Math.PI)*H)))*W*4;
+   sh[i]=Math.min(1,.55+.6*Math.max(0,-.45*nx+.5*ny+.74*nz));
+  }
+  const out=ctx.createImageData(S,S),o=out.data;
+  const draw=ts=>{const d=-(ts%9000)/9000*W;for(let i=0;i<n;i++){const j=i<<2;if(!ok[i]){o[j+3]=0;continue}
+   let u=ub[i]+d;u=((u%W)+W)%W;const i0=u|0,f=u-i0,i1=i0+1<W?i0+1:0,a=ro[i]+(i0<<2),b=ro[i]+(i1<<2),g=1-f,k=sh[i];
+   o[j]=(tex[a]*g+tex[b]*f)*k;o[j+1]=(tex[a+1]*g+tex[b+1]*f)*k;o[j+2]=(tex[a+2]*g+tex[b+2]*f)*k;o[j+3]=255}
+   ctx.putImageData(out,0,0)};
+  draw(0);cv.classList.add('on');if(reduce)return;
+  let raf=0,vis=true;const loop=ts=>{draw(ts);raf=requestAnimationFrame(loop)};
+  const io=new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!vis)raf=requestAnimationFrame(loop);if(!v)cancelAnimationFrame(raf);vis=v});io.observe(cv);
+  raf=requestAnimationFrame(loop);
+ };
+ img.src='img/kula_tex.webp';
+}
+const $=id=>(document.getElementById(id)?.value||'').trim();
+const body=()=>BIZ
+ ?[`Imię: ${$('f-imie')}`,`Telefon: ${$('f-tel')}`,`Auto: ${$('f-auto')}`,`VIN: ${$('f-vin').toUpperCase()}`,`Usługa: ${$('f-usl')}`,'',`Opis: ${$('f-opis')}`].join('\n')
+ :[`Imię: ${$('p-imie')}`,`Organizacja: ${$('p-org')}`,`Kontakt: ${$('p-kon')}`,`Temat: ${$('p-tem')}`,'',`Wiadomość: ${$('p-opis')}`].join('\n');
+const msg=document.getElementById('msg');
+document.getElementById('f').addEventListener('submit',e=>{
+ e.preventDefault();
+ if(BIZ?(!$('f-tel')&&!$('f-opis')):(!$('p-kon')&&!$('p-opis'))){msg.style.color='var(--acc)';msg.textContent=BIZ?'Podaj przynajmniej telefon albo opis usterki.':'Podaj przynajmniej dane kontaktowe albo treść wiadomości.';return}
+ const s=encodeURIComponent(BIZ?'Zapytanie: '+($('f-usl')||'usługa')+' – '+($('f-auto')||'samochód'):'EKOTRONIK SYSTEM – '+($('p-tem')||'wiadomość w sprawie projektu'));
+ location.href=`mailto:ekotronik2@wp.pl?subject=${s}&body=${encodeURIComponent(body())}`;
+ msg.style.color='var(--gr)';msg.textContent='Otwieram program pocztowy. Wiadomość zostanie wysłana dopiero po kliknięciu „Wyślij” w programie pocztowym. Jeśli program się nie otworzył, skopiuj treść i wyślij na ekotronik2@wp.pl albo zadzwoń: 504 949 149.';
+});
+document.getElementById('cp').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(body());msg.style.color='var(--gr)';msg.textContent='Skopiowano. Wklej treść w e-mail na ekotronik2@wp.pl.'}
+ catch{msg.style.color='var(--acc)';msg.textContent='Nie udało się skopiować. Napisz na ekotronik2@wp.pl.'}
+});
+}
+</script>
+</body>
+</html>
