@@ -574,7 +574,7 @@ async function runList(ks){
   if(busy)return;busy=true;allBtn.disabled=true;runBtn.disabled=true;selEl.disabled=true;
   logEl.innerHTML='';let n=0;document.getElementById('tft').scrollIntoView({behavior:'smooth',block:'center'});
   for(const k of ks){if(await runOne(k))n++;await W(500);}
-  sumEl.innerHTML=`Wynik: <span class="${n===ks.length?'ok':'bad'}">${n}/${ks.length} scenariuszy OK</span>`;
+  sumEl.innerHTML=`Wynik: <span class="${n===ks.length?'ok':'bad'}">${n}/${ks.length} scenariuszy OK</span> <small>– logika w modelu, nie test zbudowanego kontrolera</small>`;
   busy=false;allBtn.disabled=false;runBtn.disabled=false;selEl.disabled=false;
 }
 allBtn.onclick=()=>runList(SC.map((_,k)=>k));

@@ -747,7 +747,7 @@ async function runList(ks){
   if(busy)return;busy=true;[allBtn,runBtn,selEl].forEach(e=>e.disabled=true);
   logEl.textContent='';let n=0;
   for(const k of ks){if(await runOne(k))n++;await Wt(300);}
-  sumEl.innerHTML='';sumEl.append('Wynik: ');const s=document.createElement('span');s.className=n===ks.length?'ok':'bad';s.textContent=n+'/'+ks.length+' scenariuszy OK';sumEl.appendChild(s);
+  sumEl.innerHTML='';sumEl.append('Wynik: ');const s=document.createElement('span');s.className=n===ks.length?'ok':'bad';s.textContent=n+'/'+ks.length+' scenariuszy OK';sumEl.appendChild(s);sumEl.append(' – logika w modelu, nie test modułu ani ładowarki');
   busy=false;[allBtn,runBtn,selEl].forEach(e=>e.disabled=false);
 }
 window.__runAll=()=>runList(SC.map((_,k)=>k));
