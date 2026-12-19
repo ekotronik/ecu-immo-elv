@@ -1076,16 +1076,17 @@ async function runOne(k){
   app.speed=sp;if(!eng.finished)return false;
   return checkScenario(k,eng.st)}
 runBtn.onclick=async()=>{if(busy)return;busyUI(true);logEl.innerHTML="";const k=+selEl.value;const ok=await runOne(k);
-  sumEl.innerHTML=`Wynik: <span class="${ok?"ok":"bad"}">${ok?"1/1":"0/1"} scenariuszy OK</span>`;busyUI(false)};
+  sumEl.innerHTML=`Wynik: <span class="${ok?"ok":"bad"}">${ok?"1/1":"0/1"} scenariuszy OK</span> <small>– logika w modelu, nie test urządzenia ani zaworu</small>`;busyUI(false)};
 allBtn.onclick=async()=>{if(busy)return;busyUI(true);logEl.innerHTML="";let n=0;
   document.getElementById("scr").scrollIntoView({behavior:"smooth",block:"center"});
   for(let k=0;k<SCEN.length;k++){setScen(SCEN[k]);if(eng.running)eng.stop();
     const e=new Engine();e.start(app.valve,SCEN[k],app.v24?27:13.5,"full");let g2=0;while(e.running&&g2++<200000)e.tick(.05,1);
     eng=e;app.lastMode="full";setLed();go("result");
     if(checkScenario(k,e.st))n++;await Wt(900)}
-  sumEl.innerHTML=`Wynik: <span class="${n===SCEN.length?"ok":"bad"}">${n}/${SCEN.length} scenariuszy OK</span>`;busyUI(false)};
+  sumEl.innerHTML=`Wynik: <span class="${n===SCEN.length?"ok":"bad"}">${n}/${SCEN.length} scenariuszy OK</span> <small>– logika w modelu, nie test urządzenia ani zaworu</small>`;busyUI(false)};
 /* interfejs do testów automatycznych */
 window.PWMLAB={SCEN,VALVES,Engine,analyze,run(id,valve=0,mode="full",s){if(s!==undefined)seed=s;const e=new Engine();e.start(valve,SCEN.find(x=>x.id===id),13.5,mode);let n=0;while(e.running&&n++<200000)e.tick(.05,1);return e.st}};
 </script><script data-goatcounter="https://ekotronik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="powrot.js"></script>
 </body>
 </html>
