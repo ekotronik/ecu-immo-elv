@@ -1087,5 +1087,6 @@ allBtn.onclick=async()=>{if(busy)return;busyUI(true);logEl.innerHTML="";let n=0;
 /* interfejs do testów automatycznych */
 window.PWMLAB={SCEN,VALVES,Engine,analyze,run(id,valve=0,mode="full",s){if(s!==undefined)seed=s;const e=new Engine();e.start(valve,SCEN.find(x=>x.id===id),13.5,mode);let n=0;while(e.running&&n++<200000)e.tick(.05,1);return e.st}};
 </script><script data-goatcounter="https://ekotronik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="powrot.js"></script>
 </body>
 </html>
