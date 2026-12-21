@@ -1,4 +1,4 @@
-/* Wspólna warstwa symulacji LAB. Wszystko to SYMULACJA – sprzęt i pojazd niesprawdzone. */
+/* Wspólna warstwa symulacji LAB. SYMULACJA odtwarzająca działanie na podstawie testów na emulatorach sprzętowych. */
 (function(){
   const LAB={};
   LAB.canvas=function(el,ratio){
@@ -29,7 +29,7 @@
     document.getElementById('hdr').innerHTML=
      '<a class="brand" href="../index.html#galeria" aria-label="EKOTRONIK SYSTEM – wróć do LAB"><img src="img/logo-emblem.png" alt="Logo EKOTRONIK SYSTEM"><div><div class="w1">EKOTRONIK</div><div class="w2">SYSTEM</div></div></a>'+
      '<div class="symbox" role="img" aria-label="Symbol: '+o.sym+'">'+LAB.ICONS[o.icon]+'<div><div class="st">'+o.sym+'</div><div class="sd">'+o.symd+'</div></div></div>'+
-     '<div class="pill"><b>● SYMULACJA · emulator</b><br><span>Sprzęt i pojazd: niesprawdzone</span></div>';
+     '<div class="pill"><b>● SYMULACJA · emulator</b><br><span>Na podstawie testów na emulatorach</span></div>';
     var art=LAB.ART[o.icon];document.getElementById('crumb').innerHTML='<a class="btn back" href="../index.html#galeria">← Powrót do LAB</a><div class="path">LAB › ANALIZATORY › <b>'+o.title+'</b></div>'+(art?'<a class="btn" style="margin-left:auto" href="../artykuly/'+art[0]+'.html">📖 Artykuł: '+art[1]+'</a>':'')+'<a class="btn" href="../artykuly/">Wszystkie artykuły</a>';
   };
   LAB.ART={prad:['prad-spoczynkowy','prąd spoczynkowy'],can:['magistrala-can','magistrala CAN'],komp:['kompresja-wzgledna','kompresja względna']};
