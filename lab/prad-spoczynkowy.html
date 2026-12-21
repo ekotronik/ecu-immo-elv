@@ -322,7 +322,7 @@ function drawV(){
 function draw(){if(!mzOn||freeze)return;cv.fit();cvC.fit();cvV.fit();drawChart();drawCan();drawV()}
 function report(){
  const e=evaluate(),b=hist.length?Math.round(base()):null;
- return 'RAPORT – ANALIZATOR PRĄDU SPOCZYNKOWEGO (SYMULACJA)\nScenariusz: '+sc.n+' – '+sc.d+'\nCzas pomiaru od zamknięcia: '+LAB.mmss(Math.max(0,tau-T0))+'\nPrąd bazowy: '+(b===null?'—':b+' mA'+(flips.length?' (z poprawką dryfu, odwróceń: '+flips.length+')':' (bez korekty dryfu)'))+'\nNorma: '+NORM+' mA (ogólna)\nWerdykt: '+(e?e.t:'—')+'\n'+(e?e.d:'')+'\n\nZdarzenia:\n'+evs.map(x=>LAB.mmss(x.t)+'  '+x.txt).join('\n')+'\n\nUwaga: wynik z SYMULACJI nie potwierdza usterki pojazdu. Sprzęt i pojazd niesprawdzone.';
+ return 'RAPORT – ANALIZATOR PRĄDU SPOCZYNKOWEGO (SYMULACJA)\nScenariusz: '+sc.n+' – '+sc.d+'\nCzas pomiaru od zamknięcia: '+LAB.mmss(Math.max(0,tau-T0))+'\nPrąd bazowy: '+(b===null?'—':b+' mA'+(flips.length?' (z poprawką dryfu, odwróceń: '+flips.length+')':' (bez korekty dryfu)'))+'\nNorma: '+NORM+' mA (ogólna)\nWerdykt: '+(e?e.t:'—')+'\n'+(e?e.d:'')+'\n\nZdarzenia:\n'+evs.map(x=>LAB.mmss(x.t)+'  '+x.txt).join('\n')+'\n\nUwaga: wynik z SYMULACJI nie potwierdza usterki pojazdu.';
 }
 const CUS={id:'wlasny',n:'★ Własny – suwaki na żywo',d:'Ustawiasz sam: prąd po uśpieniu (także tuż przy normie 50 mA i progiem 100 mA), dryf cęgów i częstość wybudzeń. Suwaki pod przyciskiem SUWAKI, także na ekranie pomiaru.',dur:90,lvl:45,I:t=>t<21?prof(t):CUS.lvl,wake:{start:32,per:12,dur:3.6/60,amp:210},can:t=>t<21,flips:[62,85],drift:120};
 const SCU=SC.concat([CUS]);

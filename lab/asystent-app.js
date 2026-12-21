@@ -1,7 +1,7 @@
 /* EKOTRONIK AI ASYSTENT: symulacja aplikacji (panel główny, START/diagnoza, Live Data/Wykresy, Analiza i raporty,
    Kalibracja EKO-SCAN, Ustawienia). Funkcje prowadzone są w asystent.html (silnik w głównym skrypcie).
    Dane pojazdów i przebiegi: port emulatora aplikacji (EmuScenarios.kt, cykl jazdy 30 s). Analizatory (prąd, CAN,
-   kompresja, rozrząd) są osobnymi oknami LAB i nie są tu powielane. To symulacja: bez sprzętu i bez pojazdu. */
+   kompresja, rozrząd) są osobnymi oknami LAB i nie są tu powielane. To symulacja w przeglądarce, odtwarzająca działanie aplikacji na podstawie testów. */
 (function(){
 'use strict';
 var C=window.__core,$=C.$,fm=C.fm,cl=C.cl;
